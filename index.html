@@ -2,190 +2,142 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>AI Prompt-to-Website Builder</title>
+  <title>AI 20-Template Website Builder</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      padding: 25px;
-      max-width: 1000px;
+      padding: 24px;
+      max-width: 1080px;
       margin: 0 auto;
-      background-color: #f4f6f8;
-      color: #1f2937;
+      background-color: #f1f5f9;
+      color: #0f172a;
     }
-
-    h1 {
-      margin-top: 0;
-      font-size: 24px;
-    }
-
-    label {
-      display: block;
-      font-weight: bold;
-      margin-top: 15px;
-      margin-bottom: 6px;
-    }
+    h1 { margin: 0 0 6px 0; font-size: 24px; }
+    .subtitle { margin: 0 0 16px 0; color: #475569; font-size: 14px; }
 
     textarea {
       width: 100%;
-      height: 95px;
+      height: 88px;
       padding: 12px;
       font-size: 15px;
       border: 2px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 10px;
       font-family: inherit;
     }
+    textarea:focus { outline: none; border-color: #2563eb; }
 
-    textarea:focus {
-      outline: none;
-      border-color: #2563eb;
-    }
-
-    .example-chips {
+    .chips {
       margin-top: 8px;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
-
-    .chip-btn {
+    .chip {
       background: #e2e8f0;
       border: none;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 20px;
       font-size: 12px;
       cursor: pointer;
     }
-
-    .chip-btn:hover {
-      background: #cbd5e1;
-    }
+    .chip:hover { background: #cbd5e1; }
 
     .brain-box {
-      margin-top: 15px;
+      margin-top: 14px;
       padding: 14px;
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 10px;
     }
-
-    .token {
-      display: inline-block;
-      background-color: #10b981;
-      color: white;
-      padding: 4px 10px;
-      margin: 3px;
-      border-radius: 15px;
-      font-family: monospace;
-      font-size: 12px;
-    }
-
-    .token.meta {
-      background-color: #2563eb;
-    }
-
-    .token.unknown {
-      background-color: #d97706;
-    }
-
-    .thought-log {
-      margin-top: 10px;
-      font-family: monospace;
-      font-size: 12px;
-      color: #374151;
-      line-height: 1.5;
-    }
-
-    .teach-box {
-      margin-top: 10px;
-      padding: 10px;
-      background: #fffbeb;
-      border: 1px solid #f59e0b;
-      border-radius: 6px;
-      display: none;
-      font-size: 13px;
-    }
-
-    .teach-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .teach-row select, .teach-row button {
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-    }
-
-    .teach-row button {
-      background: #d97706;
-      color: white;
-      border: none;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .tabs {
+    .brain-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 8px;
     }
+    .brain-top select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .token {
+      display: inline-block;
+      background: #10b981;
+      color: white;
+      padding: 3px 9px;
+      margin: 2px;
+      border-radius: 14px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    .token.meta { background: #2563eb; }
+    .token.tpl { background: #7c3aed; }
 
-    .tab-buttons button {
+    .thought-log {
+      margin-top: 8px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btns button {
       padding: 8px 16px;
       border: 1px solid #cbd5e1;
       background: #e2e8f0;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 700;
       border-radius: 6px;
-      margin-right: 6px;
+      margin-right: 4px;
     }
-
-    .tab-buttons button.active {
-      background: #1f2937;
+    .tab-btns button.active {
+      background: #0f172a;
       color: white;
-      border-color: #1f2937;
+      border-color: #0f172a;
     }
-
     .copy-btn {
       background: #2563eb;
       color: white;
       border: none;
       padding: 8px 16px;
       border-radius: 6px;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
     }
-
-    .copy-btn:hover {
-      background: #1d4ed8;
-    }
+    .copy-btn:hover { background: #1d4ed8; }
 
     iframe {
       width: 100%;
-      height: 460px;
-      border: 2px solid #1f2937;
-      border-radius: 8px;
+      height: 500px;
+      border: 2px solid #0f172a;
+      border-radius: 10px;
       background: white;
     }
-
     #codeView {
       display: none;
       width: 100%;
-      height: 460px;
-      padding: 15px;
-      border: 2px solid #1f2937;
-      border-radius: 8px;
+      height: 500px;
+      padding: 14px;
+      border: 2px solid #0f172a;
+      border-radius: 10px;
       background: #0f172a;
       color: #e2e8f0;
       font-family: monospace;
-      font-size: 13px;
+      font-size: 12px;
       line-height: 1.4;
       overflow: auto;
       white-space: pre;
@@ -194,587 +146,492 @@
 </head>
 <body>
 
-  <h1>AI Prompt-to-Website Builder</h1>
+  <h1>AI 20-Template Website Builder</h1>
+  <p class="subtitle">Describe any website idea—the AI chooses from 20 different layouts and builds real copyable HTML/CSS/JS.</p>
 
-  <label for="promptInput">Describe your entire website in one sentence:</label>
-  <textarea id="promptInput" placeholder='i want a website called PrintSome its like a yellow colored theme that sells 3d printed product i want it to be modern style and have a home screen with a button that says "products" and if you click on it it shows the list of 5 3d printed product with name and price'></textarea>
+  <textarea id="promptInput" placeholder='Try: "a dark gaming esports dashboard called Vortex" or "a retro bakery menu called DoughJoy" or "a portfolio called MayaArt"'></textarea>
 
-  <div class="example-chips">
-    <button type="button" class="chip-btn" id="exPrintSome">Try: PrintSome (Yellow 3D Prints)</button>
-    <button type="button" class="chip-btn" id="exKeyboards">Try: KeyCraft (Dark Keyboards)</button>
-    <button type="button" class="chip-btn" id="exCoffee">Try: BeanLab (Retro Coffee)</button>
+  <div class="chips">
+    <button class="chip" data-p='i want a modern yellow website called PrintSome selling 5 3d printed products'>PrintSome (3D Store)</button>
+    <button class="chip" data-p='make a clean portfolio website called MayaLens for photography and art'>MayaLens (Portfolio)</button>
+    <button class="chip" data-p='retro orange restaurant menu called DoughJoy for pizza and bakery'>DoughJoy (Menu)</button>
+    <button class="chip" data-p='dark purple gaming leaderboard and esports team hub called Vortex'>Vortex (Gaming Hub)</button>
+    <button class="chip" data-p='minimal blue saas pricing website called CloudFlow for software'>CloudFlow (SaaS Pricing)</button>
+    <button class="chip" data-p='cozy green blog magazine called LeafNotes about plants and nature'>LeafNotes (Blog)</button>
+    <button class="chip" data-p='neon pink music player and podcast website called SynthWave'>SynthWave (Music/Podcast)</button>
+    <button class="chip" data-p='red fitness gym workout schedule called IronCore'>IronCore (Fitness)</button>
   </div>
 
   <div class="brain-box">
-    <strong>1. Extracted Details & Tokens:</strong>
-    <div id="tokenOutput">Waiting for description...</div>
-
-    <div id="teachBox" class="teach-box">
-      <div id="teachPrompt"></div>
-      <div class="teach-row">
-        <select id="teachTarget"></select>
-        <button id="teachBtn" type="button">Teach AI</button>
+    <div class="brain-top">
+      <div><strong>1. Detected Concept & Tokens:</strong></div>
+      <div>
+        <label for="templateOverride" style="font-size:12px;font-weight:700;">Template (20):</label>
+        <select id="templateOverride">
+          <option value="auto">Auto-Pick Best Match</option>
+        </select>
       </div>
     </div>
-
+    <div id="tokenOutput"></div>
     <div class="thought-log" id="thoughtOutput"></div>
   </div>
 
-  <div class="tabs">
-    <div class="tab-buttons">
-      <button type="button" id="btnPreviewTab" class="active">Live Preview</button>
-      <button type="button" id="btnCodeTab">Generated HTML Code</button>
+  <div class="toolbar">
+    <div class="tab-btns">
+      <button id="btnPreview" class="active">Live Preview</button>
+      <button id="btnCode">Generated HTML Code</button>
     </div>
-    <button type="button" id="copyCodeBtn" class="copy-btn">Copy Code</button>
+    <button id="copyBtn" class="copy-btn">Copy HTML Code</button>
   </div>
 
   <iframe id="sitePreview"></iframe>
   <pre id="codeView"></pre>
 
   <script>
-    const promptInput = document.getElementById('promptInput');
-    const tokenOutput = document.getElementById('tokenOutput');
-    const thoughtOutput = document.getElementById('thoughtOutput');
-    const sitePreview = document.getElementById('sitePreview');
-    const codeView = document.getElementById('codeView');
-    const btnPreviewTab = document.getElementById('btnPreviewTab');
-    const btnCodeTab = document.getElementById('btnCodeTab');
-    const copyCodeBtn = document.getElementById('copyCodeBtn');
-    const teachBox = document.getElementById('teachBox');
-    const teachPrompt = document.getElementById('teachPrompt');
-    const teachTarget = document.getElementById('teachTarget');
-    const teachBtn = document.getElementById('teachBtn');
+    // ---- 1. STYLES & COLORS ----
+    const styles = {
+      modern:  { keys: ['modern', 'clean', 'sleek', 'grey', 'gray', 'minimal'], bg: '#f8fafc', card: '#ffffff', text: '#0f172a', font: 'system-ui, -apple-system, sans-serif', radius: '14px' },
+      dark:    { keys: ['dark', 'night', 'black', 'neon', 'cyber', 'gaming', 'esports', 'space'], bg: '#0b0f19', card: '#161f33', text: '#f8fafc', font: 'system-ui, sans-serif', radius: '12px' },
+      retro:   { keys: ['retro', 'vintage', 'cream', 'classic', 'oldschool', 'pixel'], bg: '#fdf6e3', card: '#eee8d5', text: '#433828', font: 'monospace', radius: '4px' },
+      playful: { keys: ['playful', 'fun', 'cute', 'happy', 'kids', 'bubbly'], bg: '#fff7ed', card: '#ffffff', text: '#431407', font: 'Trebuchet MS, sans-serif', radius: '22px' },
+      luxury:  { keys: ['luxury', 'fancy', 'elegant', 'royal', 'premium', 'gold'], bg: '#161618', card: '#232327', text: '#fafaf9', font: 'Georgia, serif', radius: '6px' },
+      cozy:    { keys: ['cozy', 'calm', 'soft', 'nature', 'eco', 'organic'], bg: '#f0fdf4', card: '#ffffff', text: '#064e3b', font: 'Georgia, serif', radius: '16px' }
+    };
 
-    const knowledgeBase = {
-      // Styles
-      modern: {
-        connections: ['grey', 'gray', 'sleek', 'clean', 'minimal', 'minimalist'],
-        bg: '#f8fafc',
-        cardBg: '#ffffff',
-        text: '#111827',
-        font: 'system-ui, -apple-system, sans-serif',
-        radius: '14px'
-      },
-      dark: {
-        connections: ['night', 'black', 'neon', 'midnight', 'edgy'],
-        bg: '#0f172a',
-        cardBg: '#1e293b',
-        text: '#f8fafc',
-        font: 'system-ui, sans-serif',
-        radius: '12px'
-      },
-      retro: {
-        connections: ['vintage', 'cream', 'classic', 'oldschool'],
-        bg: '#fdf6e3',
-        cardBg: '#eee8d5',
-        text: '#433828',
-        font: 'monospace',
-        radius: '4px'
-      },
-      playful: {
-        connections: ['fun', 'cute', 'happy', 'bright', 'kids'],
-        bg: '#fff7ed',
-        cardBg: '#ffffff',
-        text: '#431407',
-        font: 'Trebuchet MS, sans-serif',
-        radius: '20px'
-      },
-      luxury: {
-        connections: ['gold', 'fancy', 'elegant', 'premium', 'royal'],
-        bg: '#18181b',
-        cardBg: '#27272a',
-        text: '#fafaf9',
-        font: 'Georgia, serif',
-        radius: '6px'
-      },
+    const colors = {
+      yellow: { keys: ['yellow', 'sunny', 'gold', 'warm', 'bright'], accent: '#eab308', accentText: '#111827', soft: '#fefce8' },
+      red:    { keys: ['red', 'loud', 'energetic', 'bold', 'fire', 'fast'], accent: '#dc2626', accentText: '#ffffff', soft: '#fef2f2' },
+      blue:   { keys: ['blue', 'ocean', 'trust', 'cool', 'chill', 'tech'], accent: '#2563eb', accentText: '#ffffff', soft: '#eff6ff' },
+      green:  { keys: ['green', 'eco', 'leaf', 'fresh', 'plant', 'nature'], accent: '#16a34a', accentText: '#ffffff', soft: '#f0fdf4' },
+      purple: { keys: ['purple', 'violet', 'magic', 'galaxy', 'creative'], accent: '#7c3aed', accentText: '#ffffff', soft: '#f5f3ff' },
+      orange: { keys: ['orange', 'sunset', 'autumn', 'vibrant', 'pizza'], accent: '#ea580c', accentText: '#ffffff', soft: '#fff7ed' },
+      pink:   { keys: ['pink', 'neon', 'sweet', 'pastel', 'rose', 'music'], accent: '#db2777', accentText: '#ffffff', soft: '#fdf2f8' },
+      teal:   { keys: ['teal', 'aqua', 'cyan', 'mint'], accent: '#0d9488', accentText: '#ffffff', soft: '#f0fdfa' }
+    };
 
-      // Colors (with reverse mood links)
-      yellow: { accent: '#eab308', accentText: '#111827', softBg: '#fefce8', connections: ['sunny', 'bright', 'cheerful', 'gold', 'warm'] },
-      red: { accent: '#dc2626', accentText: '#ffffff', softBg: '#fef2f2', connections: ['loud', 'energetic', 'bold', 'fire', 'fast'] },
-      blue: { accent: '#2563eb', accentText: '#ffffff', softBg: '#eff6ff', connections: ['trust', 'ocean', 'cool', 'chill', 'tech'] },
-      green: { accent: '#16a34a', accentText: '#ffffff', softBg: '#f0fdf4', connections: ['eco', 'nature', 'fresh', 'leaf', 'calm'] },
-      purple: { accent: '#7c3aed', accentText: '#ffffff', softBg: '#f5f3ff', connections: ['magic', 'creative', 'galaxy', 'space'] },
-      orange: { accent: '#ea580c', accentText: '#ffffff', softBg: '#fff7ed', connections: ['vibrant', 'sunset', 'autumn'] },
-      pink: { accent: '#db2777', accentText: '#ffffff', softBg: '#fdf2f8', connections: ['sweet', 'pastel', 'rose'] },
-
-      // Products
+    // ---- 2. PRODUCT DATA BANK ----
+    const dataSets = {
       '3dprint': {
-        connections: ['3d', 'printed', 'printing', 'print', 'pla', 'filament', 'resin'],
+        keys: ['3d', 'printed', 'print', 'pla', 'filament', 'resin'],
         tagline: 'Custom 3D printed gear, desk accessories, and creative builds.',
         items: [
-          { title: 'Articulated Flexi Dragon', desc: 'Smooth print-in-place joints in matte PLA', price: '$18' },
-          { title: 'Modular Desk Organizer', desc: 'Stackable hexagonal pen and tool holder', price: '$15' },
-          { title: 'Adjustable Phone Stand', desc: 'Sturdy angled dock with cable slot', price: '$12' },
-          { title: 'Geometric Plant Pot', desc: 'Low-poly planter with drainage tray', price: '$16' },
-          { title: 'Snap-Fit Cable Clips (6-Pack)', desc: 'Keep desk wires neat and tangle-free', price: '$9' },
-          { title: 'Headphone Hook Mount', desc: 'Heavy-duty clamp for any desk edge', price: '$14' }
+          { title: 'Articulated Flexi Dragon', desc: 'Print-in-place joints in matte PLA', price: '$18' },
+          { title: 'Modular Desk Organizer', desc: 'Stackable hexagonal pen holder', price: '$15' },
+          { title: 'Adjustable Phone Stand', desc: 'Angled dock with cable slot', price: '$12' },
+          { title: 'Geometric Plant Pot', desc: 'Low-poly planter with tray', price: '$16' },
+          { title: 'Snap-Fit Cable Clips', desc: '6-pack desk wire organizers', price: '$9' },
+          { title: 'Headphone Clamp Mount', desc: 'Heavy-duty desk edge hook', price: '$14' }
         ]
       },
-      keyboard: {
-        connections: ['keyboards', 'mechanical', 'switches', 'keycaps', 'typing'],
-        tagline: 'Precision mechanical keyboards built for speed and comfort.',
+      food: {
+        keys: ['food', 'restaurant', 'pizza', 'bakery', 'cafe', 'coffee', 'menu', 'burger', 'cake', 'drink'],
+        tagline: 'Freshly prepared flavors served daily.',
         items: [
-          { title: '60% Compact Pro', desc: 'Tactile switches, aluminum frame', price: '$110' },
-          { title: 'Silent Office TKL', desc: 'Whisper-quiet linear keys', price: '$95' },
-          { title: 'RGB Custom Mech', desc: 'Hot-swappable switches and PBT caps', price: '$140' },
-          { title: 'Artisan Keycap Set', desc: 'Double-shot PBT matte legends', price: '$39' },
-          { title: 'Coiled Aviator Cable', desc: 'Braided custom USB-C desk cable', price: '$29' },
-          { title: 'Wooden Wrist Rest', desc: 'Ergonomic solid walnut support', price: '$34' }
+          { title: 'Margherita Artisan Pie', desc: 'Wood-fired crust, fresh basil', price: '$14' },
+          { title: 'Sourdough Garlic Knots', desc: 'Warm herb butter glaze (6pc)', price: '$7' },
+          { title: 'Dark Roast Espresso', desc: 'Rich chocolate notes', price: '$4' },
+          { title: 'Berry Croissant', desc: 'Flaky French-style pastry', price: '$5' },
+          { title: 'Spicy Honey Pepperoni', desc: 'Crispy edges, hot honey drizzle', price: '$16' },
+          { title: 'Iced Oat Latte', desc: 'Smooth cold-steeped blend', price: '$6' }
         ]
       },
-      coffee: {
-        connections: ['beans', 'espresso', 'latte', 'cafe', 'brew', 'tea'],
-        tagline: 'Small-batch artisan coffee roasted fresh daily.',
+      tech: {
+        keys: ['keyboard', 'software', 'app', 'saas', 'tech', 'code', 'cloud', 'ai'],
+        tagline: 'Fast, reliable tools built for modern workflows.',
         items: [
-          { title: 'Dark Roast Espresso', desc: 'Rich chocolate and caramel notes', price: '$18' },
-          { title: 'Ethiopian Pour-Over', desc: 'Bright floral and citrus aroma', price: '$21' },
-          { title: 'Cold Brew Pack', desc: 'Smooth 16-hour steeped concentrate', price: '$16' },
-          { title: 'Vanilla Oat Latte Mix', desc: 'Creamy barista-style instant blend', price: '$14' },
-          { title: 'Ceramic Pour-Over Dripper', desc: 'Hand-glazed cone for clean brews', price: '$28' },
-          { title: 'Double-Wall Glass Mugs', desc: 'Set of 2 heat-retaining cups', price: '$24' }
+          { title: 'Starter Workspace', desc: 'For solo creators and students', price: '$0' },
+          { title: 'Pro Studio', desc: 'Unlimited projects & exports', price: '$12/mo' },
+          { title: 'Team Hub', desc: 'Shared boards & version history', price: '$29/mo' },
+          { title: 'Custom API Access', desc: 'High-speed webhooks & keys', price: '$49/mo' },
+          { title: '60% Compact Keyboard', desc: 'Tactile switches, aluminum body', price: '$110' },
+          { title: 'Desk Mat XL', desc: 'Smooth stitched surface', price: '$25' }
         ]
       },
-      shoes: {
-        connections: ['sneakers', 'footwear', 'running', 'boots', 'kicks'],
-        tagline: 'Everyday comfort meets street-ready performance.',
+      general: {
+        keys: [],
+        tagline: 'Crafted with care and designed to stand out.',
         items: [
-          { title: 'CloudRunner V2', desc: 'Lightweight breathable mesh', price: '$120' },
-          { title: 'Urban Classic Low', desc: 'Minimalist everyday leather', price: '$95' },
-          { title: 'TrailGrip Pro', desc: 'All-weather rugged sole', price: '$135' },
-          { title: 'Slip-On Knit', desc: 'Easy everyday sock-fit comfort', price: '$80' },
-          { title: 'High-Top Retro', desc: 'Padded collar with vintage sole', price: '$115' },
-          { title: 'Performance Socks (3-Pack)', desc: 'Cushioned arch support', price: '$18' }
-        ]
-      },
-      plants: {
-        connections: ['plant', 'flowers', 'garden', 'succulent', 'indoor'],
-        tagline: 'Easy-care greenery to bring calm into any room.',
-        items: [
-          { title: 'Monstera Deliciosa', desc: 'Iconic split leaves, easy to grow', price: '$32' },
-          { title: 'Snake Plant', desc: 'Air-purifying & low-light friendly', price: '$24' },
-          { title: 'Mini Succulent Trio', desc: 'Hand-potted in ceramic planters', price: '$28' },
-          { title: 'Hanging Pothos', desc: 'Fast-growing trailing vines', price: '$19' },
-          { title: 'Brass Mister Bottle', desc: 'Fine mist spray for tropical leaves', price: '$15' },
-          { title: 'Organic Potting Mix', desc: 'Well-draining indoor soil blend', price: '$12' }
+          { title: 'Signature Edition', desc: 'Our most popular flagship release', price: '$49' },
+          { title: 'Starter Bundle', desc: 'Everything you need to begin', price: '$29' },
+          { title: 'Creator Pack', desc: 'Curated tools and extras', price: '$39' },
+          { title: 'Deluxe Set', desc: 'Expanded kit with bonus items', price: '$79' },
+          { title: 'Mini Essentials', desc: 'Compact everyday favorites', price: '$19' },
+          { title: 'Limited Drop', desc: 'Seasonal small-batch run', price: '$65' }
         ]
       }
     };
 
-    const reverseMap = {};
-    Object.keys(knowledgeBase).forEach(function(concept) {
-      const entry = knowledgeBase[concept];
-      if (entry.connections) {
-        entry.connections.forEach(function(w) {
-          if (!reverseMap[w]) reverseMap[w] = [];
-          reverseMap[w].push(concept);
-        });
-      }
-    });
+    // ---- 3. 20 DISTINCT WEBSITE TEMPLATES ----
+    const templates = [
+      { id: 'hero-store',      name: '1. Hero → Products Store',      keys: ['store', 'shop', 'sell', 'sells', 'buy', 'products', '3d', 'printed', 'button'] },
+      { id: 'split-hero',      name: '2. Split-Screen Landing',        keys: ['split', 'landing', 'startup', 'launch', 'brand'] },
+      { id: 'portfolio-grid',  name: '3. Portfolio Masonry Grid',      keys: ['portfolio', 'photo', 'photography', 'art', 'artist', 'designer', 'gallery', 'showcase'] },
+      { id: 'restaurant-menu', name: '4. Restaurant / Bakery Menu',    keys: ['menu', 'restaurant', 'bakery', 'cafe', 'coffee', 'food', 'pizza', 'diner'] },
+      { id: 'saas-pricing',    name: '5. SaaS Pricing Comparison',     keys: ['saas', 'pricing', 'plans', 'subscription', 'software', 'cloud'] },
+      { id: 'blog-magazine',   name: '6. Blog & Magazine Editorial',   keys: ['blog', 'magazine', 'news', 'article', 'writing', 'notes', 'journal', 'plants', 'nature'] },
+      { id: 'gaming-hub',      name: '7. Gaming / Esports Hub',        keys: ['gaming', 'game', 'esports', 'clan', 'team', 'leaderboard', 'rank', 'stream'] },
+      { id: 'music-podcast',   name: '8. Music & Podcast Player',      keys: ['music', 'podcast', 'audio', 'album', 'song', 'beat', 'synth', 'radio'] },
+      { id: 'fitness-class',   name: '9. Fitness & Gym Schedule',      keys: ['fitness', 'gym', 'workout', 'training', 'sports', 'schedule', 'coach'] },
+      { id: 'event-tickets',   name: '10. Event & Concert Tickets',    keys: ['event', 'concert', 'festival', 'ticket', 'conference', 'party', 'meetup'] },
+      { id: 'app-showcase',    name: '11. Mobile App Showcase',        keys: ['app', 'mobile', 'ios', 'android', 'download', 'phone'] },
+      { id: 'course-academy',  name: '12. Online Course / Academy',    keys: ['course', 'learn', 'school', 'academy', 'tutor', 'lesson', 'class', 'study'] },
+      { id: 'dashboard-stats', name: '13. Analytics Dashboard',        keys: ['dashboard', 'analytics', 'stats', 'tracker', 'admin', 'data', 'metrics'] },
+      { id: 'link-in-bio',     name: '14. Minimal Link-in-Bio Hub',    keys: ['links', 'bio', 'social', 'profile', 'creator', 'card'] },
+      { id: 'faq-help',        name: '15. Help Center & FAQ',          keys: ['faq', 'help', 'support', 'docs', 'guide', 'wiki', 'documentation'] },
+      { id: 'agency-services', name: '16. Agency Services Showcase',   keys: ['agency', 'services', 'studio', 'consulting', 'freelance', 'client'] },
+      { id: 'recipe-cards',    name: '17. Recipe & Cooking Cards',     keys: ['recipe', 'cooking', 'cook', 'kitchen', 'baking', 'meal'] },
+      { id: 'countdown-drop',  name: '18. Coming Soon / Drop Timer',   keys: ['soon', 'countdown', 'drop', 'release', 'teaser', 'waitlist'] },
+      { id: 'travel-guide',    name: '19. Travel Destination Guide',   keys: ['travel', 'trip', 'guide', 'city', 'tour', 'vacation', 'hotel'] },
+      { id: 'resume-cv',       name: '20. Resume / Personal CV',       keys: ['resume', 'cv', 'about', 'experience', 'career', 'developer'] }
+    ];
 
-    let learnedLinks = JSON.parse(localStorage.getItem('aiLearnedLinksV2') || '{}');
-
-    Object.keys(knowledgeBase).sort().forEach(function(k) {
+    const overrideSelect = document.getElementById('templateOverride');
+    templates.forEach(function(t) {
       const opt = document.createElement('option');
-      opt.value = k;
-      opt.textContent = k;
-      teachTarget.appendChild(opt);
+      opt.value = t.id;
+      opt.textContent = t.name;
+      overrideSelect.appendChild(opt);
     });
 
-    let currentUnknown = null;
-    teachBtn.addEventListener('click', function() {
-      if (!currentUnknown) return;
-      learnedLinks[currentUnknown] = teachTarget.value;
-      localStorage.setItem('aiLearnedLinksV2', JSON.stringify(learnedLinks));
-      buildSite();
-    });
-
-    // Tabs
-    btnPreviewTab.addEventListener('click', function() {
-      btnPreviewTab.classList.add('active');
-      btnCodeTab.classList.remove('active');
-      sitePreview.style.display = 'block';
-      codeView.style.display = 'none';
-    });
-
-    btnCodeTab.addEventListener('click', function() {
-      btnCodeTab.classList.add('active');
-      btnPreviewTab.classList.remove('active');
-      sitePreview.style.display = 'none';
-      codeView.style.display = 'block';
-    });
-
-    let latestGeneratedHTML = '';
-    copyCodeBtn.addEventListener('click', function() {
-      navigator.clipboard.writeText(latestGeneratedHTML).then(function() {
-        copyCodeBtn.textContent = 'Copied!';
-        setTimeout(function() {
-          copyCodeBtn.textContent = 'Copy Code';
-        }, 1600);
-      });
-    });
-
-    // Example prompts
-    document.getElementById('exPrintSome').addEventListener('click', function() {
-      promptInput.value = 'i want a website called PrintSome its like a yellow colored theme that sells 3d printed product i want it to be modern style and have a home screen with a button that says "products" and if you click on it it shows the list of 5 3d printed product with name and price';
-      buildSite();
-    });
-
-    document.getElementById('exKeyboards').addEventListener('click', function() {
-      promptInput.value = 'make a dark website called KeyCraft selling 4 keyboards with a button that says "Shop Keys"';
-      buildSite();
-    });
-
-    document.getElementById('exCoffee').addEventListener('click', function() {
-      promptInput.value = 'retro orange website called BeanLab selling 5 coffee items with a button that says "View Menu"';
-      buildSite();
-    });
-
-    promptInput.addEventListener('input', buildSite);
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    function generateWebsiteHTML(cfg) {
-      const itemsJson = JSON.stringify(cfg.items.slice(0, cfg.productCount), null, 2);
-      const safeName = escapeHtml(cfg.siteName);
-      const safeBtn = escapeHtml(cfg.buttonText);
-      const safeTagline = escapeHtml(cfg.tagline);
+    // ---- 4. RENDER BODY HTML FOR EACH OF THE 20 TEMPLATES ----
+    function renderTemplateBody(tplId, c) {
+      const items = c.items.slice(0, c.count);
+      const name = esc(c.siteName);
+      const tag = esc(c.tagline);
 
+      switch (tplId) {
+        case 'hero-store':
+          return `
+            <nav><strong style="color:${c.accent};font-size:20px;">${name}</strong><div><button class="nbtn" onclick="go('home')">Home</button><button class="nbtn" onclick="go('prods')">${esc(c.btnText)}</button></div></nav>
+            <main>
+              <section id="home" class="scr active" style="text-align:center;padding:60px 24px;background:${c.soft};border:2px solid ${c.accent};border-radius:${c.radius};">
+                <h1 style="font-size:40px;margin:0 0 12px;">Welcome to ${name}</h1>
+                <p style="font-size:18px;opacity:.85;margin:0 auto 24px;max-width:520px;">${tag}</p>
+                <button class="pbtn" onclick="go('prods')">${esc(c.btnText)}</button>
+              </section>
+              <section id="prods" class="scr">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                  <h2 style="margin:0;">${esc(c.btnText)} (${items.length})</h2>
+                  <button class="nbtn" onclick="go('home')">← Home</button>
+                </div>
+                <div class="grid">${items.map(i => `<div class="card" style="border-top:4px solid ${c.accent};"><h3>${esc(i.title)}</h3><p>${esc(i.desc)}</p><div class="row"><strong>${esc(i.price)}</strong><button class="pbtn sm" onclick="this.textContent='Added!'">Add</button></div></div>`).join('')}</div>
+              </section>
+            </main>`;
+
+        case 'split-hero':
+          return `
+            <nav><strong style="color:${c.accent};font-size:20px;">${name}</strong><button class="pbtn sm">Get Started</button></nav>
+            <main style="display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:50px;">
+              <div><span class="pill">NEW RELEASE</span><h1 style="font-size:42px;line-height:1.1;margin:14px 0;">Build faster with ${name}</h1><p style="font-size:17px;opacity:.8;margin-bottom:24px;">${tag}</p><button class="pbtn">${esc(c.btnText)}</button></div>
+              <div class="card" style="background:${c.soft};border:2px solid ${c.accent};min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;"><div style="font-size:48px;">✨</div><h3>Featured Preview</h3><p style="opacity:.75;">Interactive visual showcase for ${name}</p></div>
+            </main>`;
+
+        case 'portfolio-grid':
+          return `
+            <nav><strong style="font-size:20px;">${name}</strong><span style="opacity:.75;">Work · About · Contact</span></nav>
+            <main>
+              <div style="text-align:center;margin-bottom:28px;"><h1 style="font-size:36px;margin:0 0 8px;">${name} Studio</h1><p style="opacity:.8;margin:0;">${tag}</p></div>
+              <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));">${items.map((i,idx) => `<div class="card" style="padding:0;overflow:hidden;"><div style="height:120px;background:${c.accent};opacity:${0.65+(idx%3)*0.15};display:flex;align-items:center;justify-content:center;color:${c.accentText};font-weight:800;font-size:22px;">0${idx+1}</div><div style="padding:14px;"><h4 style="margin:0 0 4px;">${esc(i.title)}</h4><small style="opacity:.75;">${esc(i.desc)}</small></div></div>`).join('')}</div>
+            </main>`;
+
+        case 'restaurant-menu':
+          return `
+            <header style="text-align:center;padding:34px 20px;background:${c.accent};color:${c.accentText};"><h1 style="margin:0;font-size:38px;">${name}</h1><p style="margin:6px 0 0;opacity:.9;">${tag}</p></header>
+            <main style="max-width:720px;">
+              <h2 style="border-bottom:2px solid ${c.accent};padding-bottom:6px;">Today's Menu</h2>
+              ${items.map(i => `<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed rgba(128,128,128,.35);"><div><strong style="font-size:17px;">${esc(i.title)}</strong><div style="font-size:13px;opacity:.75;">${esc(i.desc)}</div></div><strong style="color:${c.accent};font-size:18px;">${esc(i.price)}</strong></div>`).join('')}
+            </main>`;
+
+        case 'saas-pricing':
+          return `
+            <nav><strong style="color:${c.accent};font-size:20px;">${name}</strong><span style="opacity:.75;">Features · Pricing · Docs</span></nav>
+            <main style="text-align:center;">
+              <h1 style="margin:0 0 8px;">Simple pricing for ${name}</h1><p style="opacity:.8;margin-bottom:28px;">${tag}</p>
+              <div class="grid" style="grid-template-columns:repeat(3,1fr);">
+                ${[{n:'Starter',p:'$0',f:['3 Projects','Basic Support','Community Access']},{n:'Pro',p:'$12/mo',f:['Unlimited Projects','Priority Support','Custom Themes'],pop:true},{n:'Team',p:'$29/mo',f:['10 Team Seats','Shared Workspace','API Access']}].map(pl => `<div class="card" style="border:${pl.pop?'3px solid '+c.accent:'1px solid rgba(128,128,128,.25)'};text-align:left;">${pl.pop?`<span class="pill">POPULAR</span>`:''}<h3 style="margin:8px 0;">${pl.n}</h3><div style="font-size:32px;font-weight:800;margin-bottom:12px;">${pl.p}</div><ul style="padding-left:18px;font-size:14px;opacity:.85;line-height:1.8;">${pl.f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="pbtn" style="width:100%;margin-top:12px;">Choose ${pl.n}</button></div>`).join('')}
+              </div>
+            </main>`;
+
+        case 'blog-magazine':
+          return `
+            <nav><strong style="font-size:22px;font-family:Georgia,serif;">${name}</strong><span style="opacity:.7;">Essays · Guides · Archive</span></nav>
+            <main style="max-width:780px;">
+              <div class="card" style="background:${c.soft};border-left:6px solid ${c.accent};margin-bottom:22px;"><span class="pill">FEATURED STORY</span><h1 style="margin:10px 0;">Welcome to ${name}</h1><p style="opacity:.85;">${tag}</p></div>
+              <div class="grid">${items.slice(0,4).map((i,idx)=>`<article class="card"><small style="color:${c.accent};font-weight:700;">ARTICLE #${idx+1}</small><h3 style="margin:6px 0;">${esc(i.title)}</h3><p style="font-size:14px;opacity:.8;">${esc(i.desc)}</p></article>`).join('')}</div>
+            </main>`;
+
+        case 'gaming-hub':
+          return `
+            <nav><strong style="color:${c.accent};font-size:20px;letter-spacing:1px;">⚡ ${name}</strong><span class="pill">LIVE</span></nav>
+            <main>
+              <div class="card" style="background:linear-gradient(135deg,${c.card},${c.accent}33);border:1px solid ${c.accent};margin-bottom:20px;"><h1 style="margin:0 0 6px;">${name} Arena</h1><p style="margin:0;opacity:.85;">Season 4 Leaderboard & Squad Stats</p></div>
+              <div class="card"><h3 style="margin-top:0;">Top Players</h3>${['NovaX','PixelKing','ShadowByte','ZeroLag','Volt'].map((p,i)=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(128,128,128,.2);"><span><strong>#${i+1}</strong> ${p}</span><span style="color:${c.accent};font-weight:800;">${2400-i*145} PTS</span></div>`).join('')}</div>
+            </main>`;
+
+        case 'music-podcast':
+          return `
+            <nav><strong style="color:${c.accent};font-size:20px;">♪ ${name}</strong><span style="opacity:.75;">Episodes · Playlists</span></nav>
+            <main style="max-width:740px;">
+              <div class="card" style="display:flex;gap:20px;align-items:center;border:2px solid ${c.accent};margin-bottom:20px;">
+                <div style="width:96px;height:96px;border-radius:12px;background:${c.accent};color:${c.accentText};display:flex;align-items:center;justify-content:center;font-size:36px;">🎧</div>
+                <div style="flex:1;"><span class="pill">NOW PLAYING</span><h2 style="margin:6px 0;">${name} — Ep. 12</h2><div style="height:6px;background:rgba(128,128,128,.25);border-radius:6px;overflow:hidden;"><div style="width:62%;height:100%;background:${c.accent};"></div></div></div>
+                <button class="pbtn sm" onclick="this.textContent=this.textContent==='▶ Play'?'⏸ Pause':'▶ Play'">▶ Play</button>
+              </div>
+              ${items.slice(0,4).map((i,idx)=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:12px 16px;"><span><strong>0${idx+1}.</strong> ${esc(i.title)}</span><small style="opacity:.7;">${3+idx}:2${idx}</small></div>`).join('')}
+            </main>`;
+
+        case 'fitness-class':
+          return `
+            <nav><strong style="color:${c.accent};font-size:20px;">${name}</strong><button class="pbtn sm">Book Class</button></nav>
+            <main>
+              <h1 style="margin:0 0 6px;">Weekly Training Schedule</h1><p style="opacity:.8;margin-bottom:20px;">${tag}</p>
+              <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr));">${['MON · Strength','TUE · HIIT Cardio','WED · Mobility','THU · Power Core','FRI · Open Gym'].map(d=>`<div class="card" style="border-left:4px solid ${c.accent};"><h4 style="margin:0 0 6px;">${d}</h4><small style="opacity:.75;">18:00 – 19:00</small></div>`).join('')}</div>
+            </main>`;
+
+        case 'event-tickets':
+          return `
+            <header style="text-align:center;padding:50px 20px;background:${c.soft};border-bottom:3px solid ${c.accent};"><span class="pill">UPCOMING EVENT</span><h1 style="font-size:40px;margin:10px 0;">${name} Live</h1><p style="opacity:.85;margin-bottom:20px;">${tag}</p><button class="pbtn">Reserve Ticket</button></header>
+            <main style="max-width:740px;"><div class="grid">${[{t:'General Pass',p:'$25',d:'Full day access'},{t:'VIP Pass',p:'$60',d:'Front row + merch pack'}].map(tk=>`<div class="card" style="text-align:center;"><h3>${tk.t}</h3><div style="font-size:30px;font-weight:800;color:${c.accent};margin:8px 0;">${tk.p}</div><p style="opacity:.75;">${tk.d}</p><button class="pbtn sm">Select</button></div>`).join('')}</div></main>`;
+
+        case 'app-showcase':
+          return `
+            <nav><strong style="color:${c.accent};font-size:20px;">${name}</strong><button class="pbtn sm">Download</button></nav>
+            <main style="display:grid;grid-template-columns:1fr 240px;gap:30px;align-items:center;padding-top:30px;">
+              <div><h1 style="font-size:38px;margin:0 0 12px;">The ${name} App</h1><p style="font-size:17px;opacity:.8;margin-bottom:20px;">${tag}</p><button class="pbtn">iOS App Store</button> <button class="nbtn" style="border:1px solid ${c.accent};padding:12px 20px;border-radius:${c.radius};">Android</button></div>
+              <div style="border:8px solid ${c.text};border-radius:30px;padding:18px;background:${c.card};text-align:center;min-height:300px;display:flex;flex-direction:column;justify-content:center;"><strong style="color:${c.accent};font-size:22px;">${name}</strong><p style="font-size:13px;opacity:.75;">Mobile UI Preview</p></div>
+            </main>`;
+
+        case 'course-academy':
+          return `
+            <nav><strong style="color:${c.accent};font-size:20px;">${name} Academy</strong><span class="pill">6 LESSONS</span></nav>
+            <main style="max-width:780px;"><h1 style="margin:0 0 8px;">Master the Skills at ${name}</h1><p style="opacity:.8;margin-bottom:20px;">${tag}</p>${items.map((i,idx)=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div><strong style="color:${c.accent};">Module ${idx+1}:</strong> ${esc(i.title)}</div><button class="pbtn sm">Start</button></div>`).join('')}</main>`;
+
+        case 'dashboard-stats':
+          return `
+            <div style="display:grid;grid-template-columns:180px 1fr;min-height:460px;">
+              <aside style="background:${c.card};border-right:1px solid rgba(128,128,128,.2);padding:20px;"><strong style="color:${c.accent};font-size:19px;">${name}</strong><div style="margin-top:24px;line-height:2.2;opacity:.8;font-size:14px;"><div>Overview</div><div>Projects</div><div>Reports</div><div>Settings</div></div></aside>
+              <main style="padding:24px;"><h2 style="margin-top:0;">Overview</h2><div class="grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;">${[{k:'Active Users',v:'1,284'},{k:'Completed',v:'94%'},{k:'Growth',v:'+28%'}].map(s=>`<div class="card"><small style="opacity:.7;">${s.k}</small><div style="font-size:28px;font-weight:800;color:${c.accent};">${s.v}</div></div>`).join('')}</div><div class="card"><strong>Recent Activity</strong><p style="opacity:.75;margin:8px 0 0;">All systems operational for ${name}.</p></div></main>
+            </div>`;
+
+        case 'link-in-bio':
+          return `
+            <main style="max-width:420px;text-align:center;padding-top:40px;">
+              <div style="width:84px;height:84px;border-radius:50%;background:${c.accent};color:${c.accentText};display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;margin:0 auto 14px;">${name.charAt(0).toUpperCase()}</div>
+              <h1 style="margin:0 0 6px;font-size:26px;">@${name}</h1><p style="opacity:.75;margin-bottom:24px;">${tag}</p>
+              ${['Latest Project','Portfolio','YouTube / Video','Contact Me'].map(l=>`<button class="pbtn" style="display:block;width:100%;margin-bottom:12px;">${l}</button>`).join('')}
+            </main>`;
+
+        case 'faq-help':
+          return `
+            <header style="text-align:center;padding:36px 20px;background:${c.soft};"><h1 style="margin:0;">${name} Help Center</h1><p style="opacity:.8;">Find quick answers to common questions.</p></header>
+            <main style="max-width:680px;">${['How do I get started?','Can I customize my order?','How long does shipping take?','How do I contact support?'].map(q=>`<details class="card" style="margin-bottom:10px;cursor:pointer;"><summary style="font-weight:700;">${q}</summary><p style="opacity:.8;margin:10px 0 0;">Reach out via our ${name} contact form anytime and we will reply promptly.</p></details>`).join('')}</main>`;
+
+        case 'agency-services':
+          return `
+            <nav><strong style="color:${c.accent};font-size:20px;">${name}</strong><button class="pbtn sm">Start Project</button></nav>
+            <main><div style="max-width:580px;margin-bottom:28px;"><h1 style="font-size:36px;margin:0 0 8px;">Creative solutions by ${name}</h1><p style="opacity:.8;">${tag}</p></div><div class="grid" style="grid-template-columns:repeat(3,1fr);">${['Strategy & Concept','UI/UX Design','Full Development'].map((s,i)=>`<div class="card"><div style="color:${c.accent};font-weight:800;margin-bottom:8px;">0${i+1}</div><h3>${s}</h3><p style="opacity:.75;font-size:14px;">Tailored work built for clarity and impact.</p></div>`).join('')}</div></main>`;
+
+        case 'recipe-cards':
+          return `
+            <nav><strong style="color:${c.accent};font-size:20px;">🍳 ${name}</strong><span style="opacity:.75;">Breakfast · Dinner · Sweets</span></nav>
+            <main><h1 style="margin:0 0 18px;">Fresh Recipes</h1><div class="grid">${items.slice(0,4).map(i=>`<div class="card"><span class="pill">25 MIN</span><h3 style="margin:10px 0 6px;">${esc(i.title)}</h3><p style="font-size:14px;opacity:.8;">${esc(i.desc)}</p></div>`).join('')}</div></main>`;
+
+        case 'countdown-drop':
+          return `
+            <main style="text-align:center;padding-top:70px;max-width:600px;">
+              <span class="pill">COMING SOON</span>
+              <h1 style="font-size:44px;margin:14px 0 10px;">${name}</h1>
+              <p style="opacity:.8;margin-bottom:26px;">${tag}</p>
+              <div style="display:flex;justify-content:center;gap:14px;margin-bottom:26px;">${['04 DAYS','12 HRS','38 MIN'].map(t=>`<div class="card" style="min-width:96px;border:2px solid ${c.accent};font-weight:800;font-size:20px;">${t}</div>`).join('')}</div>
+              <button class="pbtn">Notify Me</button>
+            </main>`;
+
+        case 'travel-guide':
+          return `
+            <header style="padding:48px 24px;background:${c.accent};color:${c.accentText};text-align:center;"><h1 style="margin:0;font-size:38px;">Explore ${name}</h1><p style="margin:8px 0 0;opacity:.9;">${tag}</p></header>
+            <main><div class="grid">${['Top Landmarks','Local Food Spots','Hidden Parks','Weekend Itinerary'].map(x=>`<div class="card"><h3>${x}</h3><p style="opacity:.75;font-size:14px;">Curated highlights and tips for your visit.</p></div>`).join('')}</div></main>`;
+
+        case 'resume-cv':
+          return `
+            <main style="max-width:740px;">
+              <div style="border-left:5px solid ${c.accent};padding-left:18px;margin-bottom:28px;"><h1 style="margin:0;">${name}</h1><p style="opacity:.8;margin:4px 0 0;">${tag}</p></div>
+              <div class="card" style="margin-bottom:16px;"><h3 style="margin-top:0;color:${c.accent};">Skills</h3><p style="margin:0;">HTML · CSS · JavaScript · UI Design · Problem Solving</p></div>
+              <div class="card"><h3 style="margin-top:0;color:${c.accent};">Featured Projects</h3>${items.slice(0,3).map(i=>`<div style="margin-bottom:10px;"><strong>${esc(i.title)}</strong> — <span style="opacity:.75;">${esc(i.desc)}</span></div>`).join('')}</div>
+            </main>`;
+      }
+    }
+
+    function generateFullHTML(tplId, c) {
       return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${safeName}</title>
+  <title>${esc(c.siteName)}</title>
   <style>
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: ${cfg.font};
-      background-color: ${cfg.bg};
-      color: ${cfg.text};
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 32px;
-      background-color: ${cfg.cardBg};
-      border-bottom: 1px solid rgba(128,128,128,0.2);
-    }
-    .brand {
-      font-size: 22px;
-      font-weight: 800;
-      color: ${cfg.accent};
-      cursor: pointer;
-    }
-    .nav-links button {
-      background: none;
-      border: none;
-      color: ${cfg.text};
-      font-size: 15px;
-      font-weight: 600;
-      margin-left: 18px;
-      cursor: pointer;
-      opacity: 0.8;
-    }
-    .nav-links button:hover {
-      opacity: 1;
-      color: ${cfg.accent};
-    }
-    main {
-      flex: 1;
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 40px 24px;
-    }
-    .screen {
-      display: none;
-    }
-    .screen.active {
-      display: block;
-    }
-    .hero {
-      text-align: center;
-      padding: 60px 24px;
-      background: ${cfg.softBg || cfg.cardBg};
-      border-radius: ${cfg.radius};
-      border: 2px solid ${cfg.accent};
-    }
-    .hero h1 {
-      font-size: 42px;
-      margin: 0 0 14px 0;
-    }
-    .hero p {
-      font-size: 18px;
-      max-width: 560px;
-      margin: 0 auto 28px auto;
-      opacity: 0.85;
-    }
-    .primary-btn {
-      background-color: ${cfg.accent};
-      color: ${cfg.accentText};
-      border: none;
-      padding: 14px 32px;
-      font-size: 16px;
-      font-weight: 700;
-      border-radius: ${cfg.radius};
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .primary-btn:hover {
-      filter: brightness(0.92);
-    }
-    .products-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-    .back-btn {
-      background: transparent;
-      border: 1px solid ${cfg.accent};
-      color: ${cfg.text};
-      padding: 8px 16px;
-      border-radius: ${cfg.radius};
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 20px;
-    }
-    .product-card {
-      background: ${cfg.cardBg};
-      border: 1px solid rgba(128,128,128,0.25);
-      border-top: 5px solid ${cfg.accent};
-      border-radius: ${cfg.radius};
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .product-card h3 {
-      margin: 0 0 8px 0;
-      font-size: 18px;
-    }
-    .product-card p {
-      margin: 0 0 18px 0;
-      font-size: 14px;
-      opacity: 0.78;
-    }
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .price {
-      font-size: 20px;
-      font-weight: 800;
-    }
-    .buy-btn {
-      background: ${cfg.accent};
-      color: ${cfg.accentText};
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    footer {
-      text-align: center;
-      padding: 18px;
-      font-size: 13px;
-      opacity: 0.7;
-    }
+    body { margin: 0; font-family: ${c.font}; background: ${c.bg}; color: ${c.text}; min-height: 100vh; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 28px; background: ${c.card}; border-bottom: 1px solid rgba(128,128,128,.2); }
+    main { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: ${c.card}; border: 1px solid rgba(128,128,128,.22); border-radius: ${c.radius}; padding: 18px; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+    .pill { display: inline-block; background: ${c.accent}; color: ${c.accentText}; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px; letter-spacing: .5px; }
+    .pbtn { background: ${c.accent}; color: ${c.accentText}; border: none; padding: 12px 24px; font-weight: 700; border-radius: ${c.radius}; cursor: pointer; font-size: 15px; }
+    .pbtn.sm { padding: 7px 14px; font-size: 13px; }
+    .nbtn { background: none; border: none; color: ${c.text}; font-weight: 600; margin-left: 12px; cursor: pointer; font-size: 14px; }
+    .scr { display: none; }
+    .scr.active { display: block; }
+    footer { text-align: center; padding: 20px; font-size: 12px; opacity: .6; }
   </style>
 </head>
 <body>
-  <nav>
-    <div class="brand" onclick="showScreen('homeScreen')">${safeName}</div>
-    <div class="nav-links">
-      <button type="button" onclick="showScreen('homeScreen')">Home</button>
-      <button type="button" onclick="showScreen('productsScreen')">${safeBtn}</button>
-    </div>
-  </nav>
-
-  <main>
-    <section id="homeScreen" class="screen active">
-      <div class="hero">
-        <h1>Welcome to ${safeName}</h1>
-        <p>${safeTagline}</p>
-        <button type="button" class="primary-btn" onclick="showScreen('productsScreen')">${safeBtn}</button>
-      </div>
-    </section>
-
-    <section id="productsScreen" class="screen">
-      <div class="products-header">
-        <h2>Our ${safeBtn} (${cfg.items.slice(0, cfg.productCount).length})</h2>
-        <button type="button" class="back-btn" onclick="showScreen('homeScreen')">Back to Home</button>
-      </div>
-      <div id="productList" class="product-grid"></div>
-    </section>
-  </main>
-
-  <footer>© 2026 ${safeName}</footer>
-
+  ${renderTemplateBody(tplId, c)}
+  <footer>© 2026 ${esc(c.siteName)}</footer>
   <script>
-    const products = ${itemsJson};
-
-    function showScreen(screenId) {
-      document.querySelectorAll('.screen').forEach(function(el) {
-        el.classList.remove('active');
-      });
-      document.getElementById(screenId).classList.add('active');
+    function go(id) {
+      document.querySelectorAll('.scr').forEach(function(s){ s.classList.remove('active'); });
+      var el = document.getElementById(id);
+      if (el) el.classList.add('active');
     }
-
-    const listEl = document.getElementById('productList');
-    products.forEach(function(item) {
-      const card = document.createElement('div');
-      card.className = 'product-card';
-
-      const info = document.createElement('div');
-      const title = document.createElement('h3');
-      title.textContent = item.title;
-      const desc = document.createElement('p');
-      desc.textContent = item.desc;
-      info.appendChild(title);
-      info.appendChild(desc);
-
-      const footer = document.createElement('div');
-      footer.className = 'card-footer';
-      const price = document.createElement('span');
-      price.className = 'price';
-      price.textContent = item.price;
-      const btn = document.createElement('button');
-      btn.className = 'buy-btn';
-      btn.type = 'button';
-      btn.textContent = 'Add to Cart';
-      btn.onclick = function() {
-        btn.textContent = 'Added!';
-        setTimeout(function() { btn.textContent = 'Add to Cart'; }, 1000);
-      };
-
-      footer.appendChild(price);
-      footer.appendChild(btn);
-
-      card.appendChild(info);
-      card.appendChild(footer);
-      listEl.appendChild(card);
-    });
   <\/script>
 </body>
 </html>`;
     }
 
-    function buildSite() {
+    // ---- 5. PARSER & AUTO-MATCHER ----
+    const promptInput = document.getElementById('promptInput');
+    const tokenOutput = document.getElementById('tokenOutput');
+    const thoughtOutput = document.getElementById('thoughtOutput');
+    const sitePreview = document.getElementById('sitePreview');
+    const codeView = document.getElementById('codeView');
+    const copyBtn = document.getElementById('copyBtn');
+    const btnPreview = document.getElementById('btnPreview');
+    const btnCode = document.getElementById('btnCode');
+
+    let latestHTML = '';
+
+    function build() {
       const raw = promptInput.value;
       const lower = raw.toLowerCase();
+      const words = lower.replace(/[^\w\s]/g, ' ').split(/\s+/).filter(Boolean);
 
       const cfg = {
         siteName: 'MyBrand',
-        buttonText: 'Products',
-        productCount: 5,
-        bg: '#f8fafc',
-        cardBg: '#ffffff',
-        softBg: '',
-        text: '#111827',
-        accent: '#2563eb',
-        accentText: '#ffffff',
-        font: 'system-ui, -apple-system, sans-serif',
-        radius: '12px',
-        tagline: 'Welcome to our official online store.',
-        items: knowledgeBase['3dprint'].items
+        btnText: 'Products',
+        count: 5,
+        bg: '#f8fafc', card: '#ffffff', soft: '#eff6ff', text: '#0f172a',
+        accent: '#2563eb', accentText: '#ffffff',
+        font: 'system-ui, -apple-system, sans-serif', radius: '12px',
+        tagline: dataSets.general.tagline, items: dataSets.general.items
       };
 
       const thoughts = [];
       tokenOutput.innerHTML = '';
-
-      function addToken(text, type) {
-        const span = document.createElement('span');
-        span.className = 'token' + (type ? ' ' + type : '');
-        span.textContent = text;
-        tokenOutput.appendChild(span);
+      function pill(txt, cls) {
+        const s = document.createElement('span');
+        s.className = 'token' + (cls ? ' ' + cls : '');
+        s.textContent = txt;
+        tokenOutput.appendChild(s);
       }
 
-      // 1. Extract website name ("called PrintSome" / "named PrintSome")
-      const nameMatch = raw.match(/(?:called|named)\s+([A-Za-z0-9_-]+)/i);
-      if (nameMatch) {
-        cfg.siteName = nameMatch[1];
-        addToken('Name: ' + cfg.siteName, 'meta');
-        thoughts.push('Detected brand name: "' + cfg.siteName + '".');
-      }
+      // Extract name, button text, count
+      const nm = raw.match(/(?:called|named)\s+([A-Za-z0-9_-]+)/i);
+      if (nm) { cfg.siteName = nm[1]; pill('Name: ' + cfg.siteName, 'meta'); }
 
-      // 2. Extract quoted button text (button that says "products")
-      const btnMatch = raw.match(/(?:says|labeled|called)\s+["']([^"']+)["']/i);
-      if (btnMatch) {
-        cfg.buttonText = btnMatch[1];
-        addToken('Button: "' + cfg.buttonText + '"', 'meta');
-        thoughts.push('Detected home screen button text: "' + cfg.buttonText + '".');
-      }
+      const bm = raw.match(/(?:says|labeled)\s+["']([^"']+)["']/i);
+      if (bm) { cfg.btnText = bm[1]; pill('Btn: ' + cfg.btnText, 'meta'); }
 
-      // 3. Extract product count ("list of 5 3d printed product")
-      const countMatch = lower.match(/(?:list of|show|sells?)\s+(\d+)/) || lower.match(/(\d+)\s+(?:3d\s+)?(?:product|item|keyboard|coffee|shoe|plant)/);
-      if (countMatch) {
-        cfg.productCount = Math.min(Math.max(parseInt(countMatch[1], 10), 1), 6);
-        addToken('Count: ' + cfg.productCount, 'meta');
-        thoughts.push('Will display ' + cfg.productCount + ' products on the products screen.');
-      }
+      const cm = lower.match(/(?:list of|selling|show|with)\s+(\d+)/) || lower.match(/(\d+)\s+(?:3d\s+)?(?:product|item|menu)/);
+      if (cm) { cfg.count = Math.min(Math.max(parseInt(cm[1], 10), 1), 6); pill('Count: ' + cfg.count, 'meta'); }
 
-      // 4. Match concepts from words
-      const words = lower.replace(/[^\w\s]/g, ' ').split(/\s+/).filter(Boolean);
-      const matchedConcepts = new Set();
-
-      words.forEach(function(w) {
-        if (knowledgeBase[w]) {
-          matchedConcepts.add(w);
-        } else if (learnedLinks[w] && knowledgeBase[learnedLinks[w]]) {
-          matchedConcepts.add(learnedLinks[w]);
-          thoughts.push('Learned word "' + w + '" -> "' + learnedLinks[w] + '".');
-        } else if (reverseMap[w]) {
-          reverseMap[w].forEach(function(c) {
-            matchedConcepts.add(c);
-            thoughts.push('Reverse link "' + w + '" -> "' + c + '".');
-          });
+      // Style match
+      for (const [k, v] of Object.entries(styles)) {
+        if (words.some(w => v.keys.includes(w))) {
+          Object.assign(cfg, { bg: v.bg, card: v.card, text: v.text, font: v.font, radius: v.radius });
+          pill('Style: ' + k);
+          thoughts.push('Applied "' + k + '" visual style.');
+          break;
         }
-      });
+      }
 
-      matchedConcepts.forEach(function(concept) {
-        addToken(concept, '');
-        Object.assign(cfg, knowledgeBase[concept]);
-      });
+      // Color match
+      for (const [k, v] of Object.entries(colors)) {
+        if (words.some(w => v.keys.includes(w))) {
+          Object.assign(cfg, { accent: v.accent, accentText: v.accentText, soft: v.soft });
+          pill('Color: ' + k);
+          thoughts.push('Applied "' + k + '" color theme.');
+          break;
+        }
+      }
 
-      // Unknown word teaching (only checks meaningful single words if user types short words)
-      teachBox.style.display = 'none';
-      currentUnknown = null;
+      // Dataset match
+      for (const [k, v] of Object.entries(dataSets)) {
+        if (k !== 'general' && words.some(w => v.keys.includes(w))) {
+          cfg.tagline = v.tagline;
+          cfg.items = v.items;
+          pill('Topic: ' + k);
+          break;
+        }
+      }
 
-      thoughtOutput.innerHTML = '<strong>2. AI Brain Log:</strong><br>' +
-        (thoughts.length ? thoughts.map(function(t) { return '> ' + escapeHtml(t); }).join('<br>') : '> Type a prompt above to generate your website!');
+      // Score all 20 templates
+      let bestTpl = templates[0];
+      if (overrideSelect.value !== 'auto') {
+        bestTpl = templates.find(t => t.id === overrideSelect.value) || templates[0];
+        thoughts.push('Manual template override: ' + bestTpl.name);
+      } else {
+        let bestScore = -1;
+        templates.forEach(function(t) {
+          let score = 0;
+          t.keys.forEach(k => { if (words.includes(k)) score += 2; });
+          if (score > bestScore) { bestScore = score; bestTpl = t; }
+        });
+        thoughts.push('Best template match: ' + bestTpl.name + ' (score: ' + Math.max(bestScore, 0) + ')');
+      }
+      pill('Template: ' + bestTpl.name, 'tpl');
 
-      // Generate & render full HTML
-      latestGeneratedHTML = generateWebsiteHTML(cfg);
-      codeView.textContent = latestGeneratedHTML;
+      thoughtOutput.innerHTML = thoughts.map(t => '> ' + esc(t)).join('<br>');
 
+      latestHTML = generateFullHTML(bestTpl.id, cfg);
+      codeView.textContent = latestHTML;
       const doc = sitePreview.contentDocument || sitePreview.contentWindow.document;
       doc.open();
-      doc.write(latestGeneratedHTML);
+      doc.write(latestHTML);
       doc.close();
     }
 
-    // Load default example right away
-    promptInput.value = 'i want a website called PrintSome its like a yellow colored theme that sells 3d printed product i want it to be modern style and have a home screen with a button that says "products" and if you click on it it shows the list of 5 3d printed product with name and price';
-    buildSite();
+    promptInput.addEventListener('input', build);
+    overrideSelect.addEventListener('change', build);
+    document.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        overrideSelect.value = 'auto';
+        promptInput.value = ch.dataset.p;
+        build();
+      });
+    });
+
+    btnPreview.addEventListener('click', () => {
+      btnPreview.classList.add('active'); btnCode.classList.remove('active');
+      sitePreview.style.display = 'block'; codeView.style.display = 'none';
+    });
+    btnCode.addEventListener('click', () => {
+      btnCode.classList.add('active'); btnPreview.classList.remove('active');
+      sitePreview.style.display = 'none'; codeView.style.display = 'block';
+    });
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(latestHTML).then(() => {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => copyBtn.textContent = 'Copy HTML Code', 1500);
+      });
+    });
+
+    promptInput.value = 'i want a modern yellow website called PrintSome selling 5 3d printed products';
+    build();
   </script>
 </body>
 </html>
