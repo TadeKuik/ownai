@@ -3,15 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mijn Website</title>
+    <title>My own ai</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <h1>Own ai</h1>
     <label for="text">Text:</label>
-<input type="text" id="text" name="text" placeholder="Enter your text"> oninput="vertaal()">
 
+    <input type="text" id="text" name="text" placeholder="Enter your text" oninput="vertaal()">
+
+    <p>Binaire code: <strong id="antwoord"></strong></p>
+
+    <script>
+        const mijnCode = {
+            "A": "00001", "B": "00010", "C": "00011", "D": "00100",
+            "E": "00101", "F": "00110", "G": "00111", "H": "01000",
+            "I": "01001", "J": "01010", "K": "01011", "L": "01100",
+            "M": "01101", "N": "01110", "O": "01111", "P": "10000",
+            "Q": "10001", "R": "10010", "S": "10011", "T": "10100",
+            "U": "10101", "V": "10110", "W": "10111", "X": "11000",
+            "Y": "11001", "Z": "11010", " ": "00000"
+        };
+
+        function vertaal() {
+            let invoer = document.getElementById("text").value.toUpperCase();
+            let uitkomst = "";
+
+            for (let i = 0; i < invoer.length; i++) {
+                let letter = invoer[i];
+                if (mijnCode[letter]) {
+                    uitkomst += mijnCode[letter] + " ";
+                } else {
+                    uitkomst += "? "; // Voor tekens die niet in de lijst staan
+                }
+            }
+
+            document.getElementById("antwoord").innerText = uitkomst;
+        }
+    </script>
 
 </body>
 </html>
