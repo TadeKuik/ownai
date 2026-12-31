@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>AI Concept Website Coder</title>
+  <title>AI Concept Website Coder (Learning Edition)</title>
   <style>
     body {
       font-family: sans-serif;
@@ -18,7 +18,7 @@
       margin-bottom: 5px;
     }
 
-    input[type="text"], textarea {
+    input[type="text"], textarea, select {
       width: 100%;
       padding: 10px;
       font-size: 16px;
@@ -58,12 +58,67 @@
       font-size: 13px;
     }
 
+    .token.unknown {
+      background-color: #d97706;
+    }
+
+    .token.learned {
+      background-color: #7c3aed;
+    }
+
     .thought-log {
       margin-top: 10px;
       font-family: monospace;
       font-size: 13px;
       color: #333;
       line-height: 1.5;
+    }
+
+    .teach-box {
+      margin-top: 12px;
+      padding: 12px;
+      background-color: #fff8e6;
+      border: 1px solid #f59e0b;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .teach-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .teach-row select {
+      flex: 1;
+      padding: 6px;
+      font-size: 14px;
+    }
+
+    .teach-row button {
+      background-color: #d97706;
+      color: white;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .teach-row button:hover {
+      background-color: #b45309;
+    }
+
+    .reset-btn {
+      margin-top: 8px;
+      background: transparent;
+      border: 1px solid #ccc;
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #555;
     }
 
     iframe {
@@ -82,17 +137,28 @@
   <input type="text" id="nameInput" placeholder="e.g., KeyCraft">
   <div id="memoryDisplay" class="memory-banner">No name saved in memory yet.</div>
 
-  <label for="textInput">Describe your website (style, mood, what it sells):</label>
-  <textarea id="textInput" placeholder="Try: modern and busy website selling keyboards"></textarea>
+  <label for="textInput">Describe your website (style, mood, color, what it sells):</label>
+  <textarea id="textInput" placeholder="Try: grey energetic website selling plants  OR  loud luxury gaming"></textarea>
 
   <div class="brain-box">
     <strong>1. Extracted Tokens:</strong>
     <div id="tokenOutput">Waiting for description...</div>
-    
+
+    <div id="teachBox" class="teach-box">
+      <strong>Teach the AI a new word!</strong>
+      <div id="teachPrompt" style="font-size: 13px; margin-top: 4px;"></div>
+      <div class="teach-row">
+        <select id="teachTarget"></select>
+        <button id="teachBtn" type="button">Link Word</button>
+      </div>
+    </div>
+
     <div class="thought-log" id="thoughtOutput">
       <strong>2. AI Concept Connections:</strong><br>
       Type a description to see how words connect...
     </div>
+
+    <button id="resetMemoryBtn" class="reset-btn" type="button">Clear Learned Words</button>
   </div>
 
   <label>3. Live Coded Website Preview:</label>
@@ -105,16 +171,23 @@
     const tokenOutput = document.getElementById('tokenOutput');
     const thoughtOutput = document.getElementById('thoughtOutput');
     const sitePreview = document.getElementById('sitePreview');
+    const teachBox = document.getElementById('teachBox');
+    const teachPrompt = document.getElementById('teachPrompt');
+    const teachTarget = document.getElementById('teachTarget');
+    const teachBtn = document.getElementById('teachBtn');
+    const resetMemoryBtn = document.getElementById('resetMemoryBtn');
 
     const simpleWords = new Set([
       'the', 'a', 'an', 'and', 'or', 'but', 'is', 'are', 'was', 'were',
       'in', 'on', 'at', 'to', 'for', 'with', 'by', 'about', 'of', 'it',
-      'this', 'that', 'website', 'site', 'page', 'make', 'create', 'selling', 'sell'
+      'this', 'that', 'website', 'site', 'page', 'make', 'create', 'selling', 'sell',
+      'store', 'shop', 'very', 'super', 'really'
     ]);
 
     const knowledgeBase = {
+      // --- STYLES & MOODS ---
       modern: {
-        connections: ['simple', 'grey', 'clean sans-serif font', 'rounded cards'],
+        connections: ['grey', 'gray', 'sleek', 'clean', 'minimal', 'contemporary'],
         bg: '#f0f2f5',
         cardBg: '#ffffff',
         text: '#1f2937',
@@ -122,7 +195,7 @@
         font: 'system-ui, -apple-system, sans-serif'
       },
       dark: {
-        connections: ['night mode', 'black background', 'neon glow'],
+        connections: ['night', 'black', 'neon', 'midnight', 'goth', 'edgy', 'gaming'],
         bg: '#111827',
         cardBg: '#1f2937',
         text: '#f9fafb',
@@ -130,28 +203,81 @@
         font: 'system-ui, sans-serif'
       },
       retro: {
-        connections: ['vintage', 'warm cream', 'monospace font'],
+        connections: ['vintage', 'cream', 'oldschool', 'classic', 'nostalgic', 'pixel'],
         bg: '#fdf6e3',
         cardBg: '#eee8d5',
         text: '#586e75',
         accent: '#cb4b16',
         font: 'monospace'
       },
+      luxury: {
+        connections: ['gold', 'expensive', 'fancy', 'elegant', 'royal', 'premium', 'rich'],
+        bg: '#1a1a1d',
+        cardBg: '#27272c',
+        text: '#f5f0e1',
+        accent: '#d4af37',
+        font: 'Georgia, serif'
+      },
+      playful: {
+        connections: ['fun', 'happy', 'cute', 'kids', 'bubbly', 'cheerful', 'bright'],
+        bg: '#fff7ed',
+        cardBg: '#ffffff',
+        text: '#431407',
+        accent: '#f97316',
+        font: 'Comic Sans MS, Trebuchet MS, sans-serif'
+      },
+      nature: {
+        connections: ['calm', 'eco', 'earthy', 'organic', 'forest', 'zen', 'peaceful', 'soft'],
+        bg: '#ecfdf5',
+        cardBg: '#ffffff',
+        text: '#064e3b',
+        accent: '#059669',
+        font: 'Georgia, serif'
+      },
       busy: {
-        connections: ['dense 3-column grid', 'promo banner', 'lots of examples'],
+        connections: ['dense', 'packed', 'full', 'crowded', 'intense', 'lots', 'promo'],
         columns: 'repeat(3, 1fr)',
         showBanner: true
       },
       simple: {
-        connections: ['spacious 2-column layout', 'minimalist whitespace'],
+        connections: ['spacious', 'minimalist', 'calm', 'clean', 'empty', 'light', 'quiet'],
         columns: 'repeat(2, 1fr)',
         showBanner: false
       },
-      red: { accent: '#dc2626', connections: ['bold red highlights'] },
-      blue: { accent: '#2563eb', connections: ['trustworthy blue accents'] },
-      green: { accent: '#16a34a', connections: ['fresh green accents'] },
+
+      // --- COLORS (With Mood Reverse Links) ---
+      red: {
+        accent: '#dc2626',
+        connections: ['loud', 'energetic', 'bold', 'angry', 'fast', 'spicy', 'power', 'fire']
+      },
+      blue: {
+        accent: '#2563eb',
+        connections: ['trust', 'ocean', 'water', 'sky', 'cool', 'chill', 'tech', 'cold']
+      },
+      green: {
+        accent: '#16a34a',
+        connections: ['fresh', 'leaf', 'money', 'eco', 'grass', 'healthy']
+      },
+      purple: {
+        accent: '#7c3aed',
+        connections: ['magic', 'creative', 'mystery', 'violet', 'galaxy', 'space', 'dreamy']
+      },
+      orange: {
+        accent: '#ea580c',
+        connections: ['warm', 'sunny', 'energetic', 'vibrant', 'autumn', 'sunset']
+      },
+      yellow: {
+        accent: '#ca8a04',
+        connections: ['sunny', 'bright', 'cheerful', 'lemon', 'electric', 'happy']
+      },
+      pink: {
+        accent: '#db2777',
+        connections: ['sweet', 'cute', 'candy', 'pastel', 'bubblegum', 'rose']
+      },
+
+      // --- PRODUCTS / TOPICS ---
       keyboard: {
-        connections: ['mechanical switches', 'keycaps', 'typing gear'],
+        connections: ['keyboards', 'mechanical', 'switches', 'keycaps', 'typing', 'desk'],
         tagline: 'Precision mechanical keyboards built for speed and comfort.',
         items: [
           { title: '60% Compact Pro', desc: 'Tactile switches, aluminum frame', price: '$110' },
@@ -159,9 +285,8 @@
           { title: 'RGB Custom Mech', desc: 'Hot-swappable switches and PBT caps', price: '$140' }
         ]
       },
-      keyboards: { alias: 'keyboard' },
       coffee: {
-        connections: ['roasted beans', 'espresso', 'morning brew'],
+        connections: ['beans', 'espresso', 'latte', 'cafe', 'brew', 'caffeine', 'tea'],
         tagline: 'Small-batch artisan coffee roasted fresh daily.',
         items: [
           { title: 'Dark Roast Espresso', desc: 'Rich chocolate and caramel notes', price: '$18' },
@@ -170,15 +295,105 @@
         ]
       },
       shoes: {
-        connections: ['sneakers', 'footwear', 'running gear'],
+        connections: ['sneakers', 'footwear', 'running', 'boots', 'kicks', 'fashion'],
         tagline: 'Everyday comfort meets street-ready performance.',
         items: [
           { title: 'CloudRunner V2', desc: 'Lightweight breathable mesh', price: '$120' },
           { title: 'Urban Classic Low', desc: 'Minimalist everyday leather', price: '$95' },
           { title: 'TrailGrip Pro', desc: 'All-weather rugged sole', price: '$135' }
         ]
+      },
+      plants: {
+        connections: ['plant', 'flowers', 'garden', 'succulent', 'indoor', 'seeds'],
+        tagline: 'Bring calm and life into any room with easy-care greenery.',
+        items: [
+          { title: 'Monstera Deliciosa', desc: 'Iconic split leaves, easy to grow', price: '$32' },
+          { title: 'Snake Plant', desc: 'Air-purifying & low-light friendly', price: '$24' },
+          { title: 'Mini Succulent Trio', desc: 'Hand-potted in ceramic planters', price: '$28' }
+        ]
+      },
+      books: {
+        connections: ['book', 'reading', 'library', 'novel', 'story', 'comics', 'manga'],
+        tagline: 'Curated stories and rare finds for every kind of reader.',
+        items: [
+          { title: 'Midnight Sci-Fi Box', desc: 'Three award-winning paperbacks', price: '$38' },
+          { title: 'Hardcover Classic', desc: 'Cloth-bound collector edition', price: '$29' },
+          { title: 'Monthly Book Club', desc: 'Hand-picked surprise read', price: '$19' }
+        ]
+      },
+      bakery: {
+        connections: ['bread', 'cake', 'pastry', 'cookies', 'sweet', 'dessert', 'donut'],
+        tagline: 'Warm, golden, and baked from scratch every single morning.',
+        items: [
+          { title: 'Sourdough Country Loaf', desc: 'Crusty outside, chewy center', price: '$9' },
+          { title: 'Choc Chip Cookie Box', desc: 'Half-dozen gooey sea-salt cookies', price: '$15' },
+          { title: 'Butter Croissants', desc: 'Flaky French-style layers (4-pack)', price: '$14' }
+        ]
+      },
+      gaming: {
+        connections: ['games', 'game', 'esports', 'console', 'pc', 'gamer', 'controller'],
+        tagline: 'Level up your setup with pro-grade gear and accessories.',
+        items: [
+          { title: 'Pro Wireless Headset', desc: 'Zero-latency surround sound', price: '$129' },
+          { title: 'UltraLight Mouse', desc: '54g honeycomb esports shell', price: '$65' },
+          { title: 'XL Desk Mat', desc: 'Stitched edges, smooth glide surface', price: '$25' }
+        ]
+      },
+      art: {
+        connections: ['prints', 'painting', 'drawing', 'poster', 'canvas', 'studio'],
+        tagline: 'Original artwork and gallery-quality prints from independent creators.',
+        items: [
+          { title: 'Abstract Horizon Print', desc: 'Museum-grade matte cotton paper', price: '$45' },
+          { title: 'Custom Sketchbook', desc: 'Thick 200gsm acid-free pages', price: '$22' },
+          { title: 'Limited Poster Drop', desc: 'Signed & numbered run of 50', price: '$60' }
+        ]
       }
     };
+
+    // Load user-learned word links from localStorage
+    let learnedLinks = JSON.parse(localStorage.getItem('aiLearnedLinks') || '{}');
+
+    // Build reverse lookup map automatically: "grey" -> ["modern"], "loud" -> ["red"], etc.
+    function buildReverseMap() {
+      const map = {};
+      Object.keys(knowledgeBase).forEach(function(concept) {
+        const entry = knowledgeBase[concept];
+        if (entry.connections) {
+          entry.connections.forEach(function(word) {
+            const w = word.toLowerCase();
+            if (!map[w]) map[w] = [];
+            if (!map[w].includes(concept)) map[w].push(concept);
+          });
+        }
+      });
+      return map;
+    }
+
+    const reverseMap = buildReverseMap();
+
+    // Populate "Teach the AI" dropdown with all core concepts
+    Object.keys(knowledgeBase).sort().forEach(function(concept) {
+      const opt = document.createElement('option');
+      opt.value = concept;
+      opt.textContent = concept;
+      teachTarget.appendChild(opt);
+    });
+
+    let currentUnknownWord = null;
+
+    teachBtn.addEventListener('click', function() {
+      if (!currentUnknownWord) return;
+      const target = teachTarget.value;
+      learnedLinks[currentUnknownWord] = target;
+      localStorage.setItem('aiLearnedLinks', JSON.stringify(learnedLinks));
+      runCoder();
+    });
+
+    resetMemoryBtn.addEventListener('click', function() {
+      learnedLinks = {};
+      localStorage.removeItem('aiLearnedLinks');
+      runCoder();
+    });
 
     const savedName = localStorage.getItem('userMemoryName') || '';
     if (savedName) {
@@ -206,18 +421,6 @@
         .split(/\s+/)
         .filter(function(w) { return w.length > 2 && !simpleWords.has(w); });
 
-      tokenOutput.innerHTML = '';
-      if (tokens.length === 0) {
-        tokenOutput.textContent = 'Waiting for descriptive keywords...';
-      } else {
-        tokens.forEach(function(t) {
-          const span = document.createElement('span');
-          span.className = 'token';
-          span.textContent = t;
-          tokenOutput.appendChild(span);
-        });
-      }
-
       const config = {
         bg: '#ffffff',
         cardBg: '#f9f9f9',
@@ -234,6 +437,7 @@
         ]
       };
 
+      tokenOutput.innerHTML = '';
       thoughtOutput.innerHTML = '';
       const headerLabel = document.createElement('strong');
       headerLabel.textContent = '2. AI Concept Connections:';
@@ -247,20 +451,60 @@
 
       addThought('Memory check: Print site title as "' + siteName + '".');
 
-      tokens.forEach(function(token) {
-        let entry = knowledgeBase[token];
-        if (entry && entry.alias) {
-          entry = knowledgeBase[entry.alias];
-        }
+      const unknownTokens = [];
 
-        if (entry) {
-          addThought('Found "' + token + '" -> connected to: ' + entry.connections.join(', ') + '.');
-          Object.assign(config, entry);
-        } else {
-          addThought('Found "' + token + '" -> custom keyword.');
-        }
-      });
+      if (tokens.length === 0) {
+        tokenOutput.textContent = 'Waiting for descriptive keywords...';
+      } else {
+        tokens.forEach(function(token) {
+          const span = document.createElement('span');
+          span.textContent = token;
 
+          // 1. Direct match in knowledgeBase
+          if (knowledgeBase[token]) {
+            span.className = 'token';
+            const entry = knowledgeBase[token];
+            addThought('Direct concept "' + token + '" -> traits: ' + entry.connections.join(', ') + '.');
+            Object.assign(config, entry);
+          }
+          // 2. Match in user-learned memory
+          else if (learnedLinks[token] && knowledgeBase[learnedLinks[token]]) {
+            const target = learnedLinks[token];
+            span.className = 'token learned';
+            addThought('Learned word "' + token + '" -> recalls "' + target + '".');
+            Object.assign(config, knowledgeBase[target]);
+          }
+          // 3. Reverse match (e.g., "grey" -> "modern", "loud" -> "red")
+          else if (reverseMap[token]) {
+            const matches = reverseMap[token];
+            span.className = 'token';
+            addThought('Reverse link "' + token + '" -> activates: ' + matches.join(', ') + '.');
+            matches.forEach(function(concept) {
+              Object.assign(config, knowledgeBase[concept]);
+            });
+          }
+          // 4. Unknown word -> offer to learn it
+          else {
+            span.className = 'token unknown';
+            unknownTokens.push(token);
+            addThought('Unknown word "' + token + '" -> not linked yet (you can teach it below!).');
+          }
+
+          tokenOutput.appendChild(span);
+        });
+      }
+
+      // Show or hide the "Teach the AI" panel
+      if (unknownTokens.length > 0) {
+        currentUnknownWord = unknownTokens[0];
+        teachPrompt.textContent = 'What concept should "' + currentUnknownWord + '" act like?';
+        teachBox.style.display = 'block';
+      } else {
+        currentUnknownWord = null;
+        teachBox.style.display = 'none';
+      }
+
+      // Render inside iframe
       const doc = sitePreview.contentDocument || sitePreview.contentWindow.document;
       doc.open();
       doc.write('<!DOCTYPE html><html><head></head><body></body></html>');
