@@ -2,636 +2,779 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>AI Concept Website Coder (Learning Edition)</title>
+  <title>AI Prompt-to-Website Builder</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: sans-serif;
-      padding: 30px;
-      max-width: 900px;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 25px;
+      max-width: 1000px;
       margin: 0 auto;
+      background-color: #f4f6f8;
+      color: #1f2937;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
     }
 
     label {
       display: block;
       font-weight: bold;
       margin-top: 15px;
-      margin-bottom: 5px;
-    }
-
-    input[type="text"], textarea, select {
-      width: 100%;
-      padding: 10px;
-      font-size: 16px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      box-sizing: border-box;
+      margin-bottom: 6px;
     }
 
     textarea {
-      height: 85px;
+      width: 100%;
+      height: 95px;
+      padding: 12px;
+      font-size: 15px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
     }
 
-    .memory-banner {
+    textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    .example-chips {
       margin-top: 8px;
-      padding: 8px 12px;
-      background-color: #e9f5ff;
-      border-left: 4px solid #007bff;
-      font-size: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      background: #e2e8f0;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: #cbd5e1;
     }
 
     .brain-box {
       margin-top: 15px;
-      padding: 15px;
-      background-color: #f8f9fa;
-      border: 1px solid #ddd;
-      border-radius: 6px;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
     }
 
     .token {
       display: inline-block;
-      background-color: #28a745;
+      background-color: #10b981;
       color: white;
       padding: 4px 10px;
       margin: 3px;
       border-radius: 15px;
       font-family: monospace;
-      font-size: 13px;
+      font-size: 12px;
+    }
+
+    .token.meta {
+      background-color: #2563eb;
     }
 
     .token.unknown {
       background-color: #d97706;
     }
 
-    .token.learned {
-      background-color: #7c3aed;
-    }
-
     .thought-log {
       margin-top: 10px;
       font-family: monospace;
-      font-size: 13px;
-      color: #333;
+      font-size: 12px;
+      color: #374151;
       line-height: 1.5;
     }
 
     .teach-box {
-      margin-top: 12px;
-      padding: 12px;
-      background-color: #fff8e6;
+      margin-top: 10px;
+      padding: 10px;
+      background: #fffbeb;
       border: 1px solid #f59e0b;
       border-radius: 6px;
       display: none;
+      font-size: 13px;
     }
 
     .teach-row {
       display: flex;
       gap: 8px;
-      margin-top: 8px;
-      align-items: center;
+      margin-top: 6px;
     }
 
-    .teach-row select {
-      flex: 1;
-      padding: 6px;
-      font-size: 14px;
+    .teach-row select, .teach-row button {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
     }
 
     .teach-row button {
-      background-color: #d97706;
+      background: #d97706;
       color: white;
       border: none;
-      padding: 7px 14px;
-      border-radius: 6px;
       cursor: pointer;
       font-weight: bold;
     }
 
-    .teach-row button:hover {
-      background-color: #b45309;
+    .tabs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      margin-bottom: 8px;
     }
 
-    .reset-btn {
-      margin-top: 8px;
-      background: transparent;
-      border: 1px solid #ccc;
-      padding: 4px 8px;
-      font-size: 12px;
-      border-radius: 4px;
+    .tab-buttons button {
+      padding: 8px 16px;
+      border: 1px solid #cbd5e1;
+      background: #e2e8f0;
       cursor: pointer;
-      color: #555;
+      font-weight: bold;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .tab-buttons button.active {
+      background: #1f2937;
+      color: white;
+      border-color: #1f2937;
+    }
+
+    .copy-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #1d4ed8;
     }
 
     iframe {
       width: 100%;
-      height: 430px;
-      margin-top: 10px;
-      border: 2px solid #333;
+      height: 460px;
+      border: 2px solid #1f2937;
       border-radius: 8px;
       background: white;
+    }
+
+    #codeView {
+      display: none;
+      width: 100%;
+      height: 460px;
+      padding: 15px;
+      border: 2px solid #1f2937;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: monospace;
+      font-size: 13px;
+      line-height: 1.4;
+      overflow: auto;
+      white-space: pre;
     }
   </style>
 </head>
 <body>
 
-  <label for="nameInput">Brand / Website Name (Saved in Memory):</label>
-  <input type="text" id="nameInput" placeholder="e.g., KeyCraft">
-  <div id="memoryDisplay" class="memory-banner">No name saved in memory yet.</div>
+  <h1>AI Prompt-to-Website Builder</h1>
 
-  <label for="textInput">Describe your website (style, mood, color, what it sells):</label>
-  <textarea id="textInput" placeholder="Try: grey energetic website selling plants  OR  loud luxury gaming"></textarea>
+  <label for="promptInput">Describe your entire website in one sentence:</label>
+  <textarea id="promptInput" placeholder='i want a website called PrintSome its like a yellow colored theme that sells 3d printed product i want it to be modern style and have a home screen with a button that says "products" and if you click on it it shows the list of 5 3d printed product with name and price'></textarea>
+
+  <div class="example-chips">
+    <button type="button" class="chip-btn" id="exPrintSome">Try: PrintSome (Yellow 3D Prints)</button>
+    <button type="button" class="chip-btn" id="exKeyboards">Try: KeyCraft (Dark Keyboards)</button>
+    <button type="button" class="chip-btn" id="exCoffee">Try: BeanLab (Retro Coffee)</button>
+  </div>
 
   <div class="brain-box">
-    <strong>1. Extracted Tokens:</strong>
+    <strong>1. Extracted Details & Tokens:</strong>
     <div id="tokenOutput">Waiting for description...</div>
 
     <div id="teachBox" class="teach-box">
-      <strong>Teach the AI a new word!</strong>
-      <div id="teachPrompt" style="font-size: 13px; margin-top: 4px;"></div>
+      <div id="teachPrompt"></div>
       <div class="teach-row">
         <select id="teachTarget"></select>
-        <button id="teachBtn" type="button">Link Word</button>
+        <button id="teachBtn" type="button">Teach AI</button>
       </div>
     </div>
 
-    <div class="thought-log" id="thoughtOutput">
-      <strong>2. AI Concept Connections:</strong><br>
-      Type a description to see how words connect...
-    </div>
-
-    <button id="resetMemoryBtn" class="reset-btn" type="button">Clear Learned Words</button>
+    <div class="thought-log" id="thoughtOutput"></div>
   </div>
 
-  <label>3. Live Coded Website Preview:</label>
+  <div class="tabs">
+    <div class="tab-buttons">
+      <button type="button" id="btnPreviewTab" class="active">Live Preview</button>
+      <button type="button" id="btnCodeTab">Generated HTML Code</button>
+    </div>
+    <button type="button" id="copyCodeBtn" class="copy-btn">Copy Code</button>
+  </div>
+
   <iframe id="sitePreview"></iframe>
+  <pre id="codeView"></pre>
 
   <script>
-    const nameInput = document.getElementById('nameInput');
-    const memoryDisplay = document.getElementById('memoryDisplay');
-    const textInput = document.getElementById('textInput');
+    const promptInput = document.getElementById('promptInput');
     const tokenOutput = document.getElementById('tokenOutput');
     const thoughtOutput = document.getElementById('thoughtOutput');
     const sitePreview = document.getElementById('sitePreview');
+    const codeView = document.getElementById('codeView');
+    const btnPreviewTab = document.getElementById('btnPreviewTab');
+    const btnCodeTab = document.getElementById('btnCodeTab');
+    const copyCodeBtn = document.getElementById('copyCodeBtn');
     const teachBox = document.getElementById('teachBox');
     const teachPrompt = document.getElementById('teachPrompt');
     const teachTarget = document.getElementById('teachTarget');
     const teachBtn = document.getElementById('teachBtn');
-    const resetMemoryBtn = document.getElementById('resetMemoryBtn');
-
-    const simpleWords = new Set([
-      'the', 'a', 'an', 'and', 'or', 'but', 'is', 'are', 'was', 'were',
-      'in', 'on', 'at', 'to', 'for', 'with', 'by', 'about', 'of', 'it',
-      'this', 'that', 'website', 'site', 'page', 'make', 'create', 'selling', 'sell',
-      'store', 'shop', 'very', 'super', 'really'
-    ]);
 
     const knowledgeBase = {
-      // --- STYLES & MOODS ---
+      // Styles
       modern: {
-        connections: ['grey', 'gray', 'sleek', 'clean', 'minimal', 'contemporary'],
-        bg: '#f0f2f5',
+        connections: ['grey', 'gray', 'sleek', 'clean', 'minimal', 'minimalist'],
+        bg: '#f8fafc',
         cardBg: '#ffffff',
-        text: '#1f2937',
-        accent: '#4b5563',
-        font: 'system-ui, -apple-system, sans-serif'
+        text: '#111827',
+        font: 'system-ui, -apple-system, sans-serif',
+        radius: '14px'
       },
       dark: {
-        connections: ['night', 'black', 'neon', 'midnight', 'goth', 'edgy', 'gaming'],
-        bg: '#111827',
-        cardBg: '#1f2937',
-        text: '#f9fafb',
-        accent: '#38bdf8',
-        font: 'system-ui, sans-serif'
+        connections: ['night', 'black', 'neon', 'midnight', 'edgy'],
+        bg: '#0f172a',
+        cardBg: '#1e293b',
+        text: '#f8fafc',
+        font: 'system-ui, sans-serif',
+        radius: '12px'
       },
       retro: {
-        connections: ['vintage', 'cream', 'oldschool', 'classic', 'nostalgic', 'pixel'],
+        connections: ['vintage', 'cream', 'classic', 'oldschool'],
         bg: '#fdf6e3',
         cardBg: '#eee8d5',
-        text: '#586e75',
-        accent: '#cb4b16',
-        font: 'monospace'
-      },
-      luxury: {
-        connections: ['gold', 'expensive', 'fancy', 'elegant', 'royal', 'premium', 'rich'],
-        bg: '#1a1a1d',
-        cardBg: '#27272c',
-        text: '#f5f0e1',
-        accent: '#d4af37',
-        font: 'Georgia, serif'
+        text: '#433828',
+        font: 'monospace',
+        radius: '4px'
       },
       playful: {
-        connections: ['fun', 'happy', 'cute', 'kids', 'bubbly', 'cheerful', 'bright'],
+        connections: ['fun', 'cute', 'happy', 'bright', 'kids'],
         bg: '#fff7ed',
         cardBg: '#ffffff',
         text: '#431407',
-        accent: '#f97316',
-        font: 'Comic Sans MS, Trebuchet MS, sans-serif'
+        font: 'Trebuchet MS, sans-serif',
+        radius: '20px'
       },
-      nature: {
-        connections: ['calm', 'eco', 'earthy', 'organic', 'forest', 'zen', 'peaceful', 'soft'],
-        bg: '#ecfdf5',
-        cardBg: '#ffffff',
-        text: '#064e3b',
-        accent: '#059669',
-        font: 'Georgia, serif'
-      },
-      busy: {
-        connections: ['dense', 'packed', 'full', 'crowded', 'intense', 'lots', 'promo'],
-        columns: 'repeat(3, 1fr)',
-        showBanner: true
-      },
-      simple: {
-        connections: ['spacious', 'minimalist', 'calm', 'clean', 'empty', 'light', 'quiet'],
-        columns: 'repeat(2, 1fr)',
-        showBanner: false
+      luxury: {
+        connections: ['gold', 'fancy', 'elegant', 'premium', 'royal'],
+        bg: '#18181b',
+        cardBg: '#27272a',
+        text: '#fafaf9',
+        font: 'Georgia, serif',
+        radius: '6px'
       },
 
-      // --- COLORS (With Mood Reverse Links) ---
-      red: {
-        accent: '#dc2626',
-        connections: ['loud', 'energetic', 'bold', 'angry', 'fast', 'spicy', 'power', 'fire']
-      },
-      blue: {
-        accent: '#2563eb',
-        connections: ['trust', 'ocean', 'water', 'sky', 'cool', 'chill', 'tech', 'cold']
-      },
-      green: {
-        accent: '#16a34a',
-        connections: ['fresh', 'leaf', 'money', 'eco', 'grass', 'healthy']
-      },
-      purple: {
-        accent: '#7c3aed',
-        connections: ['magic', 'creative', 'mystery', 'violet', 'galaxy', 'space', 'dreamy']
-      },
-      orange: {
-        accent: '#ea580c',
-        connections: ['warm', 'sunny', 'energetic', 'vibrant', 'autumn', 'sunset']
-      },
-      yellow: {
-        accent: '#ca8a04',
-        connections: ['sunny', 'bright', 'cheerful', 'lemon', 'electric', 'happy']
-      },
-      pink: {
-        accent: '#db2777',
-        connections: ['sweet', 'cute', 'candy', 'pastel', 'bubblegum', 'rose']
-      },
+      // Colors (with reverse mood links)
+      yellow: { accent: '#eab308', accentText: '#111827', softBg: '#fefce8', connections: ['sunny', 'bright', 'cheerful', 'gold', 'warm'] },
+      red: { accent: '#dc2626', accentText: '#ffffff', softBg: '#fef2f2', connections: ['loud', 'energetic', 'bold', 'fire', 'fast'] },
+      blue: { accent: '#2563eb', accentText: '#ffffff', softBg: '#eff6ff', connections: ['trust', 'ocean', 'cool', 'chill', 'tech'] },
+      green: { accent: '#16a34a', accentText: '#ffffff', softBg: '#f0fdf4', connections: ['eco', 'nature', 'fresh', 'leaf', 'calm'] },
+      purple: { accent: '#7c3aed', accentText: '#ffffff', softBg: '#f5f3ff', connections: ['magic', 'creative', 'galaxy', 'space'] },
+      orange: { accent: '#ea580c', accentText: '#ffffff', softBg: '#fff7ed', connections: ['vibrant', 'sunset', 'autumn'] },
+      pink: { accent: '#db2777', accentText: '#ffffff', softBg: '#fdf2f8', connections: ['sweet', 'pastel', 'rose'] },
 
-      // --- PRODUCTS / TOPICS ---
+      // Products
+      '3dprint': {
+        connections: ['3d', 'printed', 'printing', 'print', 'pla', 'filament', 'resin'],
+        tagline: 'Custom 3D printed gear, desk accessories, and creative builds.',
+        items: [
+          { title: 'Articulated Flexi Dragon', desc: 'Smooth print-in-place joints in matte PLA', price: '$18' },
+          { title: 'Modular Desk Organizer', desc: 'Stackable hexagonal pen and tool holder', price: '$15' },
+          { title: 'Adjustable Phone Stand', desc: 'Sturdy angled dock with cable slot', price: '$12' },
+          { title: 'Geometric Plant Pot', desc: 'Low-poly planter with drainage tray', price: '$16' },
+          { title: 'Snap-Fit Cable Clips (6-Pack)', desc: 'Keep desk wires neat and tangle-free', price: '$9' },
+          { title: 'Headphone Hook Mount', desc: 'Heavy-duty clamp for any desk edge', price: '$14' }
+        ]
+      },
       keyboard: {
-        connections: ['keyboards', 'mechanical', 'switches', 'keycaps', 'typing', 'desk'],
+        connections: ['keyboards', 'mechanical', 'switches', 'keycaps', 'typing'],
         tagline: 'Precision mechanical keyboards built for speed and comfort.',
         items: [
           { title: '60% Compact Pro', desc: 'Tactile switches, aluminum frame', price: '$110' },
           { title: 'Silent Office TKL', desc: 'Whisper-quiet linear keys', price: '$95' },
-          { title: 'RGB Custom Mech', desc: 'Hot-swappable switches and PBT caps', price: '$140' }
+          { title: 'RGB Custom Mech', desc: 'Hot-swappable switches and PBT caps', price: '$140' },
+          { title: 'Artisan Keycap Set', desc: 'Double-shot PBT matte legends', price: '$39' },
+          { title: 'Coiled Aviator Cable', desc: 'Braided custom USB-C desk cable', price: '$29' },
+          { title: 'Wooden Wrist Rest', desc: 'Ergonomic solid walnut support', price: '$34' }
         ]
       },
       coffee: {
-        connections: ['beans', 'espresso', 'latte', 'cafe', 'brew', 'caffeine', 'tea'],
+        connections: ['beans', 'espresso', 'latte', 'cafe', 'brew', 'tea'],
         tagline: 'Small-batch artisan coffee roasted fresh daily.',
         items: [
           { title: 'Dark Roast Espresso', desc: 'Rich chocolate and caramel notes', price: '$18' },
           { title: 'Ethiopian Pour-Over', desc: 'Bright floral and citrus aroma', price: '$21' },
-          { title: 'Cold Brew Pack', desc: 'Smooth 16-hour steeped concentrate', price: '$16' }
+          { title: 'Cold Brew Pack', desc: 'Smooth 16-hour steeped concentrate', price: '$16' },
+          { title: 'Vanilla Oat Latte Mix', desc: 'Creamy barista-style instant blend', price: '$14' },
+          { title: 'Ceramic Pour-Over Dripper', desc: 'Hand-glazed cone for clean brews', price: '$28' },
+          { title: 'Double-Wall Glass Mugs', desc: 'Set of 2 heat-retaining cups', price: '$24' }
         ]
       },
       shoes: {
-        connections: ['sneakers', 'footwear', 'running', 'boots', 'kicks', 'fashion'],
+        connections: ['sneakers', 'footwear', 'running', 'boots', 'kicks'],
         tagline: 'Everyday comfort meets street-ready performance.',
         items: [
           { title: 'CloudRunner V2', desc: 'Lightweight breathable mesh', price: '$120' },
           { title: 'Urban Classic Low', desc: 'Minimalist everyday leather', price: '$95' },
-          { title: 'TrailGrip Pro', desc: 'All-weather rugged sole', price: '$135' }
+          { title: 'TrailGrip Pro', desc: 'All-weather rugged sole', price: '$135' },
+          { title: 'Slip-On Knit', desc: 'Easy everyday sock-fit comfort', price: '$80' },
+          { title: 'High-Top Retro', desc: 'Padded collar with vintage sole', price: '$115' },
+          { title: 'Performance Socks (3-Pack)', desc: 'Cushioned arch support', price: '$18' }
         ]
       },
       plants: {
-        connections: ['plant', 'flowers', 'garden', 'succulent', 'indoor', 'seeds'],
-        tagline: 'Bring calm and life into any room with easy-care greenery.',
+        connections: ['plant', 'flowers', 'garden', 'succulent', 'indoor'],
+        tagline: 'Easy-care greenery to bring calm into any room.',
         items: [
           { title: 'Monstera Deliciosa', desc: 'Iconic split leaves, easy to grow', price: '$32' },
           { title: 'Snake Plant', desc: 'Air-purifying & low-light friendly', price: '$24' },
-          { title: 'Mini Succulent Trio', desc: 'Hand-potted in ceramic planters', price: '$28' }
-        ]
-      },
-      books: {
-        connections: ['book', 'reading', 'library', 'novel', 'story', 'comics', 'manga'],
-        tagline: 'Curated stories and rare finds for every kind of reader.',
-        items: [
-          { title: 'Midnight Sci-Fi Box', desc: 'Three award-winning paperbacks', price: '$38' },
-          { title: 'Hardcover Classic', desc: 'Cloth-bound collector edition', price: '$29' },
-          { title: 'Monthly Book Club', desc: 'Hand-picked surprise read', price: '$19' }
-        ]
-      },
-      bakery: {
-        connections: ['bread', 'cake', 'pastry', 'cookies', 'sweet', 'dessert', 'donut'],
-        tagline: 'Warm, golden, and baked from scratch every single morning.',
-        items: [
-          { title: 'Sourdough Country Loaf', desc: 'Crusty outside, chewy center', price: '$9' },
-          { title: 'Choc Chip Cookie Box', desc: 'Half-dozen gooey sea-salt cookies', price: '$15' },
-          { title: 'Butter Croissants', desc: 'Flaky French-style layers (4-pack)', price: '$14' }
-        ]
-      },
-      gaming: {
-        connections: ['games', 'game', 'esports', 'console', 'pc', 'gamer', 'controller'],
-        tagline: 'Level up your setup with pro-grade gear and accessories.',
-        items: [
-          { title: 'Pro Wireless Headset', desc: 'Zero-latency surround sound', price: '$129' },
-          { title: 'UltraLight Mouse', desc: '54g honeycomb esports shell', price: '$65' },
-          { title: 'XL Desk Mat', desc: 'Stitched edges, smooth glide surface', price: '$25' }
-        ]
-      },
-      art: {
-        connections: ['prints', 'painting', 'drawing', 'poster', 'canvas', 'studio'],
-        tagline: 'Original artwork and gallery-quality prints from independent creators.',
-        items: [
-          { title: 'Abstract Horizon Print', desc: 'Museum-grade matte cotton paper', price: '$45' },
-          { title: 'Custom Sketchbook', desc: 'Thick 200gsm acid-free pages', price: '$22' },
-          { title: 'Limited Poster Drop', desc: 'Signed & numbered run of 50', price: '$60' }
+          { title: 'Mini Succulent Trio', desc: 'Hand-potted in ceramic planters', price: '$28' },
+          { title: 'Hanging Pothos', desc: 'Fast-growing trailing vines', price: '$19' },
+          { title: 'Brass Mister Bottle', desc: 'Fine mist spray for tropical leaves', price: '$15' },
+          { title: 'Organic Potting Mix', desc: 'Well-draining indoor soil blend', price: '$12' }
         ]
       }
     };
 
-    // Load user-learned word links from localStorage
-    let learnedLinks = JSON.parse(localStorage.getItem('aiLearnedLinks') || '{}');
+    const reverseMap = {};
+    Object.keys(knowledgeBase).forEach(function(concept) {
+      const entry = knowledgeBase[concept];
+      if (entry.connections) {
+        entry.connections.forEach(function(w) {
+          if (!reverseMap[w]) reverseMap[w] = [];
+          reverseMap[w].push(concept);
+        });
+      }
+    });
 
-    // Build reverse lookup map automatically: "grey" -> ["modern"], "loud" -> ["red"], etc.
-    function buildReverseMap() {
-      const map = {};
-      Object.keys(knowledgeBase).forEach(function(concept) {
-        const entry = knowledgeBase[concept];
-        if (entry.connections) {
-          entry.connections.forEach(function(word) {
-            const w = word.toLowerCase();
-            if (!map[w]) map[w] = [];
-            if (!map[w].includes(concept)) map[w].push(concept);
-          });
-        }
-      });
-      return map;
-    }
+    let learnedLinks = JSON.parse(localStorage.getItem('aiLearnedLinksV2') || '{}');
 
-    const reverseMap = buildReverseMap();
-
-    // Populate "Teach the AI" dropdown with all core concepts
-    Object.keys(knowledgeBase).sort().forEach(function(concept) {
+    Object.keys(knowledgeBase).sort().forEach(function(k) {
       const opt = document.createElement('option');
-      opt.value = concept;
-      opt.textContent = concept;
+      opt.value = k;
+      opt.textContent = k;
       teachTarget.appendChild(opt);
     });
 
-    let currentUnknownWord = null;
-
+    let currentUnknown = null;
     teachBtn.addEventListener('click', function() {
-      if (!currentUnknownWord) return;
-      const target = teachTarget.value;
-      learnedLinks[currentUnknownWord] = target;
-      localStorage.setItem('aiLearnedLinks', JSON.stringify(learnedLinks));
-      runCoder();
+      if (!currentUnknown) return;
+      learnedLinks[currentUnknown] = teachTarget.value;
+      localStorage.setItem('aiLearnedLinksV2', JSON.stringify(learnedLinks));
+      buildSite();
     });
 
-    resetMemoryBtn.addEventListener('click', function() {
-      learnedLinks = {};
-      localStorage.removeItem('aiLearnedLinks');
-      runCoder();
+    // Tabs
+    btnPreviewTab.addEventListener('click', function() {
+      btnPreviewTab.classList.add('active');
+      btnCodeTab.classList.remove('active');
+      sitePreview.style.display = 'block';
+      codeView.style.display = 'none';
     });
 
-    const savedName = localStorage.getItem('userMemoryName') || '';
-    if (savedName) {
-      nameInput.value = savedName;
-      memoryDisplay.textContent = 'Memory active: Brand name is "' + savedName + '"';
+    btnCodeTab.addEventListener('click', function() {
+      btnCodeTab.classList.add('active');
+      btnPreviewTab.classList.remove('active');
+      sitePreview.style.display = 'none';
+      codeView.style.display = 'block';
+    });
+
+    let latestGeneratedHTML = '';
+    copyCodeBtn.addEventListener('click', function() {
+      navigator.clipboard.writeText(latestGeneratedHTML).then(function() {
+        copyCodeBtn.textContent = 'Copied!';
+        setTimeout(function() {
+          copyCodeBtn.textContent = 'Copy Code';
+        }, 1600);
+      });
+    });
+
+    // Example prompts
+    document.getElementById('exPrintSome').addEventListener('click', function() {
+      promptInput.value = 'i want a website called PrintSome its like a yellow colored theme that sells 3d printed product i want it to be modern style and have a home screen with a button that says "products" and if you click on it it shows the list of 5 3d printed product with name and price';
+      buildSite();
+    });
+
+    document.getElementById('exKeyboards').addEventListener('click', function() {
+      promptInput.value = 'make a dark website called KeyCraft selling 4 keyboards with a button that says "Shop Keys"';
+      buildSite();
+    });
+
+    document.getElementById('exCoffee').addEventListener('click', function() {
+      promptInput.value = 'retro orange website called BeanLab selling 5 coffee items with a button that says "View Menu"';
+      buildSite();
+    });
+
+    promptInput.addEventListener('input', buildSite);
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    nameInput.addEventListener('input', function() {
-      const val = nameInput.value.trim();
-      localStorage.setItem('userMemoryName', val);
-      memoryDisplay.textContent = val
-        ? 'Memory active: Brand name is "' + val + '"'
-        : 'No name saved in memory yet.';
-      runCoder();
-    });
+    function generateWebsiteHTML(cfg) {
+      const itemsJson = JSON.stringify(cfg.items.slice(0, cfg.productCount), null, 2);
+      const safeName = escapeHtml(cfg.siteName);
+      const safeBtn = escapeHtml(cfg.buttonText);
+      const safeTagline = escapeHtml(cfg.tagline);
 
-    textInput.addEventListener('input', runCoder);
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${safeName}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ${cfg.font};
+      background-color: ${cfg.bg};
+      color: ${cfg.text};
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 32px;
+      background-color: ${cfg.cardBg};
+      border-bottom: 1px solid rgba(128,128,128,0.2);
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      color: ${cfg.accent};
+      cursor: pointer;
+    }
+    .nav-links button {
+      background: none;
+      border: none;
+      color: ${cfg.text};
+      font-size: 15px;
+      font-weight: 600;
+      margin-left: 18px;
+      cursor: pointer;
+      opacity: 0.8;
+    }
+    .nav-links button:hover {
+      opacity: 1;
+      color: ${cfg.accent};
+    }
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .screen {
+      display: none;
+    }
+    .screen.active {
+      display: block;
+    }
+    .hero {
+      text-align: center;
+      padding: 60px 24px;
+      background: ${cfg.softBg || cfg.cardBg};
+      border-radius: ${cfg.radius};
+      border: 2px solid ${cfg.accent};
+    }
+    .hero h1 {
+      font-size: 42px;
+      margin: 0 0 14px 0;
+    }
+    .hero p {
+      font-size: 18px;
+      max-width: 560px;
+      margin: 0 auto 28px auto;
+      opacity: 0.85;
+    }
+    .primary-btn {
+      background-color: ${cfg.accent};
+      color: ${cfg.accentText};
+      border: none;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: ${cfg.radius};
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .primary-btn:hover {
+      filter: brightness(0.92);
+    }
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .back-btn {
+      background: transparent;
+      border: 1px solid ${cfg.accent};
+      color: ${cfg.text};
+      padding: 8px 16px;
+      border-radius: ${cfg.radius};
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: ${cfg.cardBg};
+      border: 1px solid rgba(128,128,128,0.25);
+      border-top: 5px solid ${cfg.accent};
+      border-radius: ${cfg.radius};
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+    }
+    .product-card p {
+      margin: 0 0 18px 0;
+      font-size: 14px;
+      opacity: 0.78;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price {
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .buy-btn {
+      background: ${cfg.accent};
+      color: ${cfg.accentText};
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand" onclick="showScreen('homeScreen')">${safeName}</div>
+    <div class="nav-links">
+      <button type="button" onclick="showScreen('homeScreen')">Home</button>
+      <button type="button" onclick="showScreen('productsScreen')">${safeBtn}</button>
+    </div>
+  </nav>
 
-    function runCoder() {
-      const siteName = localStorage.getItem('userMemoryName') || 'MyBrand';
-      const rawText = textInput.value.toLowerCase();
+  <main>
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <h1>Welcome to ${safeName}</h1>
+        <p>${safeTagline}</p>
+        <button type="button" class="primary-btn" onclick="showScreen('productsScreen')">${safeBtn}</button>
+      </div>
+    </section>
 
-      const tokens = rawText
-        .replace(/[^\w\s-]/g, '')
-        .split(/\s+/)
-        .filter(function(w) { return w.length > 2 && !simpleWords.has(w); });
+    <section id="productsScreen" class="screen">
+      <div class="products-header">
+        <h2>Our ${safeBtn} (${cfg.items.slice(0, cfg.productCount).length})</h2>
+        <button type="button" class="back-btn" onclick="showScreen('homeScreen')">Back to Home</button>
+      </div>
+      <div id="productList" class="product-grid"></div>
+    </section>
+  </main>
 
-      const config = {
-        bg: '#ffffff',
-        cardBg: '#f9f9f9',
-        text: '#222222',
-        accent: '#007bff',
-        font: 'sans-serif',
-        columns: 'repeat(2, 1fr)',
-        showBanner: false,
-        tagline: 'Welcome to our official online store.',
-        items: [
-          { title: 'Featured Item 1', desc: 'High quality example product', price: '$49' },
-          { title: 'Featured Item 2', desc: 'Popular customer favorite', price: '$79' },
-          { title: 'Featured Item 3', desc: 'Limited edition release', price: '$99' }
-        ]
+  <footer>© 2026 ${safeName}</footer>
+
+  <script>
+    const products = ${itemsJson};
+
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      document.getElementById(screenId).classList.add('active');
+    }
+
+    const listEl = document.getElementById('productList');
+    products.forEach(function(item) {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+
+      const info = document.createElement('div');
+      const title = document.createElement('h3');
+      title.textContent = item.title;
+      const desc = document.createElement('p');
+      desc.textContent = item.desc;
+      info.appendChild(title);
+      info.appendChild(desc);
+
+      const footer = document.createElement('div');
+      footer.className = 'card-footer';
+      const price = document.createElement('span');
+      price.className = 'price';
+      price.textContent = item.price;
+      const btn = document.createElement('button');
+      btn.className = 'buy-btn';
+      btn.type = 'button';
+      btn.textContent = 'Add to Cart';
+      btn.onclick = function() {
+        btn.textContent = 'Added!';
+        setTimeout(function() { btn.textContent = 'Add to Cart'; }, 1000);
       };
 
-      tokenOutput.innerHTML = '';
-      thoughtOutput.innerHTML = '';
-      const headerLabel = document.createElement('strong');
-      headerLabel.textContent = '2. AI Concept Connections:';
-      thoughtOutput.appendChild(headerLabel);
+      footer.appendChild(price);
+      footer.appendChild(btn);
 
-      function addThought(msg) {
-        const line = document.createElement('div');
-        line.textContent = '> ' + msg;
-        thoughtOutput.appendChild(line);
-      }
-
-      addThought('Memory check: Print site title as "' + siteName + '".');
-
-      const unknownTokens = [];
-
-      if (tokens.length === 0) {
-        tokenOutput.textContent = 'Waiting for descriptive keywords...';
-      } else {
-        tokens.forEach(function(token) {
-          const span = document.createElement('span');
-          span.textContent = token;
-
-          // 1. Direct match in knowledgeBase
-          if (knowledgeBase[token]) {
-            span.className = 'token';
-            const entry = knowledgeBase[token];
-            addThought('Direct concept "' + token + '" -> traits: ' + entry.connections.join(', ') + '.');
-            Object.assign(config, entry);
-          }
-          // 2. Match in user-learned memory
-          else if (learnedLinks[token] && knowledgeBase[learnedLinks[token]]) {
-            const target = learnedLinks[token];
-            span.className = 'token learned';
-            addThought('Learned word "' + token + '" -> recalls "' + target + '".');
-            Object.assign(config, knowledgeBase[target]);
-          }
-          // 3. Reverse match (e.g., "grey" -> "modern", "loud" -> "red")
-          else if (reverseMap[token]) {
-            const matches = reverseMap[token];
-            span.className = 'token';
-            addThought('Reverse link "' + token + '" -> activates: ' + matches.join(', ') + '.');
-            matches.forEach(function(concept) {
-              Object.assign(config, knowledgeBase[concept]);
-            });
-          }
-          // 4. Unknown word -> offer to learn it
-          else {
-            span.className = 'token unknown';
-            unknownTokens.push(token);
-            addThought('Unknown word "' + token + '" -> not linked yet (you can teach it below!).');
-          }
-
-          tokenOutput.appendChild(span);
-        });
-      }
-
-      // Show or hide the "Teach the AI" panel
-      if (unknownTokens.length > 0) {
-        currentUnknownWord = unknownTokens[0];
-        teachPrompt.textContent = 'What concept should "' + currentUnknownWord + '" act like?';
-        teachBox.style.display = 'block';
-      } else {
-        currentUnknownWord = null;
-        teachBox.style.display = 'none';
-      }
-
-      // Render inside iframe
-      const doc = sitePreview.contentDocument || sitePreview.contentWindow.document;
-      doc.open();
-      doc.write('<!DOCTYPE html><html><head></head><body></body></html>');
-      doc.close();
-
-      doc.body.style.margin = '0';
-      doc.body.style.fontFamily = config.font;
-      doc.body.style.backgroundColor = config.bg;
-      doc.body.style.color = config.text;
-
-      if (config.showBanner) {
-        const banner = doc.createElement('div');
-        banner.style.backgroundColor = config.accent;
-        banner.style.color = '#ffffff';
-        banner.style.textAlign = 'center';
-        banner.style.padding = '8px';
-        banner.style.fontSize = '12px';
-        banner.style.fontWeight = 'bold';
-        banner.textContent = 'FLASH SALE: FREE SHIPPING ON ALL ORDERS TODAY!';
-        doc.body.appendChild(banner);
-      }
-
-      const nav = doc.createElement('div');
-      nav.style.display = 'flex';
-      nav.style.justifyContent = 'space-between';
-      nav.style.alignItems = 'center';
-      nav.style.padding = '15px 25px';
-      nav.style.borderBottom = '1px solid #cccccc55';
-
-      const brand = doc.createElement('strong');
-      brand.style.fontSize = '20px';
-      brand.style.color = config.accent;
-      brand.textContent = siteName;
-
-      const links = doc.createElement('span');
-      links.style.fontSize = '14px';
-      links.textContent = 'Home  |  Shop  |  About';
-
-      nav.appendChild(brand);
-      nav.appendChild(links);
-      doc.body.appendChild(nav);
-
-      const hero = doc.createElement('div');
-      hero.style.textAlign = 'center';
-      hero.style.padding = '25px 20px';
-
-      const h1 = doc.createElement('h1');
-      h1.style.margin = '0 0 8px 0';
-      h1.style.fontSize = '26px';
-      h1.textContent = 'Welcome to ' + siteName;
-
-      const sub = doc.createElement('p');
-      sub.style.margin = '0';
-      sub.style.opacity = '0.85';
-      sub.textContent = config.tagline;
-
-      hero.appendChild(h1);
-      hero.appendChild(sub);
-      doc.body.appendChild(hero);
-
-      const grid = doc.createElement('div');
-      grid.style.display = 'grid';
-      grid.style.gridTemplateColumns = config.columns;
-      grid.style.gap = '15px';
-      grid.style.padding = '0 25px 25px 25px';
-
-      config.items.forEach(function(item) {
-        const card = doc.createElement('div');
-        card.style.backgroundColor = config.cardBg;
-        card.style.border = '1px solid #cccccc66';
-        card.style.borderRadius = '8px';
-        card.style.padding = '15px';
-
-        const imgBox = doc.createElement('div');
-        imgBox.style.height = '55px';
-        imgBox.style.backgroundColor = config.accent + '22';
-        imgBox.style.borderRadius = '4px';
-        imgBox.style.display = 'flex';
-        imgBox.style.alignItems = 'center';
-        imgBox.style.justifyContent = 'center';
-        imgBox.style.color = config.accent;
-        imgBox.style.fontWeight = 'bold';
-        imgBox.style.marginBottom = '10px';
-        imgBox.textContent = '[Product Example]';
-
-        const title = doc.createElement('h3');
-        title.style.margin = '0 0 5px 0';
-        title.style.fontSize = '16px';
-        title.textContent = item.title;
-
-        const desc = doc.createElement('p');
-        desc.style.margin = '0 0 10px 0';
-        desc.style.fontSize = '13px';
-        desc.style.opacity = '0.8';
-        desc.textContent = item.desc;
-
-        const footer = doc.createElement('div');
-        footer.style.display = 'flex';
-        footer.style.justifyContent = 'space-between';
-        footer.style.alignItems = 'center';
-
-        const price = doc.createElement('strong');
-        price.textContent = item.price;
-
-        const buyBtn = doc.createElement('button');
-        buyBtn.style.backgroundColor = config.accent;
-        buyBtn.style.color = '#ffffff';
-        buyBtn.style.border = 'none';
-        buyBtn.style.padding = '5px 10px';
-        buyBtn.style.borderRadius = '4px';
-        buyBtn.style.cursor = 'pointer';
-        buyBtn.textContent = 'Buy';
-
-        footer.appendChild(price);
-        footer.appendChild(buyBtn);
-
-        card.appendChild(imgBox);
-        card.appendChild(title);
-        card.appendChild(desc);
-        card.appendChild(footer);
-        grid.appendChild(card);
-      });
-
-      doc.body.appendChild(grid);
+      card.appendChild(info);
+      card.appendChild(footer);
+      listEl.appendChild(card);
+    });
+  <\/script>
+</body>
+</html>`;
     }
 
-    runCoder();
+    function buildSite() {
+      const raw = promptInput.value;
+      const lower = raw.toLowerCase();
+
+      const cfg = {
+        siteName: 'MyBrand',
+        buttonText: 'Products',
+        productCount: 5,
+        bg: '#f8fafc',
+        cardBg: '#ffffff',
+        softBg: '',
+        text: '#111827',
+        accent: '#2563eb',
+        accentText: '#ffffff',
+        font: 'system-ui, -apple-system, sans-serif',
+        radius: '12px',
+        tagline: 'Welcome to our official online store.',
+        items: knowledgeBase['3dprint'].items
+      };
+
+      const thoughts = [];
+      tokenOutput.innerHTML = '';
+
+      function addToken(text, type) {
+        const span = document.createElement('span');
+        span.className = 'token' + (type ? ' ' + type : '');
+        span.textContent = text;
+        tokenOutput.appendChild(span);
+      }
+
+      // 1. Extract website name ("called PrintSome" / "named PrintSome")
+      const nameMatch = raw.match(/(?:called|named)\s+([A-Za-z0-9_-]+)/i);
+      if (nameMatch) {
+        cfg.siteName = nameMatch[1];
+        addToken('Name: ' + cfg.siteName, 'meta');
+        thoughts.push('Detected brand name: "' + cfg.siteName + '".');
+      }
+
+      // 2. Extract quoted button text (button that says "products")
+      const btnMatch = raw.match(/(?:says|labeled|called)\s+["']([^"']+)["']/i);
+      if (btnMatch) {
+        cfg.buttonText = btnMatch[1];
+        addToken('Button: "' + cfg.buttonText + '"', 'meta');
+        thoughts.push('Detected home screen button text: "' + cfg.buttonText + '".');
+      }
+
+      // 3. Extract product count ("list of 5 3d printed product")
+      const countMatch = lower.match(/(?:list of|show|sells?)\s+(\d+)/) || lower.match(/(\d+)\s+(?:3d\s+)?(?:product|item|keyboard|coffee|shoe|plant)/);
+      if (countMatch) {
+        cfg.productCount = Math.min(Math.max(parseInt(countMatch[1], 10), 1), 6);
+        addToken('Count: ' + cfg.productCount, 'meta');
+        thoughts.push('Will display ' + cfg.productCount + ' products on the products screen.');
+      }
+
+      // 4. Match concepts from words
+      const words = lower.replace(/[^\w\s]/g, ' ').split(/\s+/).filter(Boolean);
+      const matchedConcepts = new Set();
+
+      words.forEach(function(w) {
+        if (knowledgeBase[w]) {
+          matchedConcepts.add(w);
+        } else if (learnedLinks[w] && knowledgeBase[learnedLinks[w]]) {
+          matchedConcepts.add(learnedLinks[w]);
+          thoughts.push('Learned word "' + w + '" -> "' + learnedLinks[w] + '".');
+        } else if (reverseMap[w]) {
+          reverseMap[w].forEach(function(c) {
+            matchedConcepts.add(c);
+            thoughts.push('Reverse link "' + w + '" -> "' + c + '".');
+          });
+        }
+      });
+
+      matchedConcepts.forEach(function(concept) {
+        addToken(concept, '');
+        Object.assign(cfg, knowledgeBase[concept]);
+      });
+
+      // Unknown word teaching (only checks meaningful single words if user types short words)
+      teachBox.style.display = 'none';
+      currentUnknown = null;
+
+      thoughtOutput.innerHTML = '<strong>2. AI Brain Log:</strong><br>' +
+        (thoughts.length ? thoughts.map(function(t) { return '> ' + escapeHtml(t); }).join('<br>') : '> Type a prompt above to generate your website!');
+
+      // Generate & render full HTML
+      latestGeneratedHTML = generateWebsiteHTML(cfg);
+      codeView.textContent = latestGeneratedHTML;
+
+      const doc = sitePreview.contentDocument || sitePreview.contentWindow.document;
+      doc.open();
+      doc.write(latestGeneratedHTML);
+      doc.close();
+    }
+
+    // Load default example right away
+    promptInput.value = 'i want a website called PrintSome its like a yellow colored theme that sells 3d printed product i want it to be modern style and have a home screen with a button that says "products" and if you click on it it shows the list of 5 3d printed product with name and price';
+    buildSite();
   </script>
 </body>
 </html>
