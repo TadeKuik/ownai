@@ -263,6 +263,7 @@
 
       const doc = sitePreview.contentDocument || sitePreview.contentWindow.document;
       doc.open();
+      doc.write('<!DOCTYPE html><html><head></head><body></body></html>');
       doc.close();
 
       doc.body.style.margin = '0';
@@ -304,72 +305,89 @@
 
       const hero = doc.createElement('div');
       hero.style.textAlign = 'center';
-
       hero.style.padding = '25px 20px';
-const h1 = doc.createElement('h1');
-h1.style.margin = '0 0 8px 0';
-h1.style.fontSize = '26px';
-h1.textContent = 'Welcome to ' + siteName;
-const sub = doc.createElement('p');
-sub.style.margin = '0';
-sub.style.opacity = '0.85';
-sub.textContent = config.tagline;
-hero.appendChild(h1);
-hero.appendChild(sub);
-doc.body.appendChild(hero);
-const grid = doc.createElement('div');
-grid.style.display = 'grid';
-grid.style.gridTemplateColumns = config.columns;
-grid.style.gap = '15px';
-grid.style.padding = '0 25px 25px 25px';
-config.items.forEach(function(item) {
-const card = doc.createElement('div');
-card.style.backgroundColor = config.cardBg;
-card.style.border = '1px solid #cccccc66';
-card.style.borderRadius = '8px';
-card.style.padding = '15px';
-const imgBox = doc.createElement('div');
-imgBox.style.height = '55px';
-imgBox.style.backgroundColor = config.accent + '22';
-imgBox.style.borderRadius = '4px';
-imgBox.style.display = 'flex';
-imgBox.style.alignItems = 'center';
-imgBox.style.justifyContent = 'center';
-imgBox.style.color = config.accent;
-imgBox.style.fontWeight = 'bold';
-imgBox.style.marginBottom = '10px';
-imgBox.textContent = '[Product Example]';
-const title = doc.createElement('h3');
-title.style.margin = '0 0 5px 0';
-title.style.fontSize = '16px';
-title.textContent = item.title;
-const desc = doc.createElement('p');
-desc.style.margin = '0 0 10px 0';
-desc.style.fontSize = '13px';
-desc.style.opacity = '0.8';
-desc.textContent = item.desc;
-const footer = doc.createElement('div');
-footer.style.display = 'flex';
-footer.style.justifyContent = 'space-between';
-footer.style.alignItems = 'center';
-const price = doc.createElement('strong');
-price.textContent = item.price;
-const buyBtn = doc.createElement('button');
-buyBtn.style.backgroundColor = config.accent;
-buyBtn.style.color = '#ffffff';
-buyBtn.style.border = 'none';
-buyBtn.style.padding = '5px 10px';
-buyBtn.style.borderRadius = '4px';
-buyBtn.style.cursor = 'pointer';
-buyBtn.textContent = 'Buy';
-footer.appendChild(price);
-footer.appendChild(buyBtn);
-card.appendChild(imgBox);
-card.appendChild(title);
-card.appendChild(desc);
-card.appendChild(footer);
-grid.appendChild(card);
-});
-doc.body.appendChild(grid);
-}
-runCoder();
+
+      const h1 = doc.createElement('h1');
+      h1.style.margin = '0 0 8px 0';
+      h1.style.fontSize = '26px';
+      h1.textContent = 'Welcome to ' + siteName;
+
+      const sub = doc.createElement('p');
+      sub.style.margin = '0';
+      sub.style.opacity = '0.85';
+      sub.textContent = config.tagline;
+
+      hero.appendChild(h1);
+      hero.appendChild(sub);
+      doc.body.appendChild(hero);
+
+      const grid = doc.createElement('div');
+      grid.style.display = 'grid';
+      grid.style.gridTemplateColumns = config.columns;
+      grid.style.gap = '15px';
+      grid.style.padding = '0 25px 25px 25px';
+
+      config.items.forEach(function(item) {
+        const card = doc.createElement('div');
+        card.style.backgroundColor = config.cardBg;
+        card.style.border = '1px solid #cccccc66';
+        card.style.borderRadius = '8px';
+        card.style.padding = '15px';
+
+        const imgBox = doc.createElement('div');
+        imgBox.style.height = '55px';
+        imgBox.style.backgroundColor = config.accent + '22';
+        imgBox.style.borderRadius = '4px';
+        imgBox.style.display = 'flex';
+        imgBox.style.alignItems = 'center';
+        imgBox.style.justifyContent = 'center';
+        imgBox.style.color = config.accent;
+        imgBox.style.fontWeight = 'bold';
+        imgBox.style.marginBottom = '10px';
+        imgBox.textContent = '[Product Example]';
+
+        const title = doc.createElement('h3');
+        title.style.margin = '0 0 5px 0';
+        title.style.fontSize = '16px';
+        title.textContent = item.title;
+
+        const desc = doc.createElement('p');
+        desc.style.margin = '0 0 10px 0';
+        desc.style.fontSize = '13px';
+        desc.style.opacity = '0.8';
+        desc.textContent = item.desc;
+
+        const footer = doc.createElement('div');
+        footer.style.display = 'flex';
+        footer.style.justifyContent = 'space-between';
+        footer.style.alignItems = 'center';
+
+        const price = doc.createElement('strong');
+        price.textContent = item.price;
+
+        const buyBtn = doc.createElement('button');
+        buyBtn.style.backgroundColor = config.accent;
+        buyBtn.style.color = '#ffffff';
+        buyBtn.style.border = 'none';
+        buyBtn.style.padding = '5px 10px';
+        buyBtn.style.borderRadius = '4px';
+        buyBtn.style.cursor = 'pointer';
+        buyBtn.textContent = 'Buy';
+
+        footer.appendChild(price);
+        footer.appendChild(buyBtn);
+
+        card.appendChild(imgBox);
+        card.appendChild(title);
+        card.appendChild(desc);
+        card.appendChild(footer);
+        grid.appendChild(card);
+      });
+
+      doc.body.appendChild(grid);
+    }
+
+    runCoder();
+  </script>
+</body>
+</html>
