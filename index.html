@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Descriptive Token & Memory Tool</title>
+  <title>AI Concept Website Coder</title>
   <style>
     body {
       font-family: sans-serif;
-      padding: 40px;
-      max-width: 600px;
+      padding: 30px;
+      max-width: 900px;
+      margin: 0 auto;
     }
 
     .btn {
@@ -20,11 +21,9 @@
       cursor: pointer;
     }
 
-    .btn:hover {
-      background-color: #0056b3;
-    }
+    .btn:hover { background-color: #0056b3; }
 
-    #typingBox {
+    #builderBox {
       display: none;
       margin-top: 20px;
     }
@@ -45,145 +44,301 @@
       box-sizing: border-box;
     }
 
-    textarea {
-      height: 110px;
-    }
+    textarea { height: 90px; }
 
     .memory-banner {
-      margin-top: 15px;
-      padding: 10px;
+      margin-top: 8px;
+      padding: 8px 12px;
       background-color: #e9f5ff;
       border-left: 4px solid #007bff;
-      border-radius: 4px;
       font-size: 14px;
     }
 
-    .token-container {
+    /* AI Thinking / Connections Box */
+    .brain-box {
       margin-top: 15px;
       padding: 15px;
-      background-color: #f4f4f4;
+      background-color: #f8f9fa;
+      border: 1px solid #ddd;
       border-radius: 6px;
-      min-height: 45px;
     }
 
     .token {
       display: inline-block;
       background-color: #28a745;
       color: white;
-      padding: 5px 10px;
-      margin: 4px;
+      padding: 4px 10px;
+      margin: 3px;
       border-radius: 15px;
       font-family: monospace;
-      font-size: 14px;
+      font-size: 13px;
+    }
+
+    .thought-log {
+      margin-top: 10px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    /* Live Generated Website Preview */
+    iframe {
+      width: 100%;
+      height: 420px;
+      margin-top: 10px;
+      border: 2px solid #333;
+      border-radius: 8px;
+      background: white;
     }
   </style>
 </head>
 <body>
 
   <!-- 1. Initial Button -->
-  <button type="button" id="toggleBtn" class="btn">Click to Type</button>
+  <button type="button" id="toggleBtn" class="btn">Open AI Website Coder</button>
 
-  <!-- 2. Hidden Input Area -->
-  <div id="typingBox">
+  <!-- 2. Hidden Builder Interface -->
+  <div id="builderBox">
     
-    <!-- Second typing place for Name (Memory) -->
-    <label for="nameInput">Name (Saved in Memory):</label>
-    <input type="text" id="nameInput" placeholder="Enter a name to remember...">
+    <!-- Memory Name Input -->
+    <label for="nameInput">Brand / Website Name (Saved in Memory):</label>
+    <input type="text" id="nameInput" placeholder="e.g., KeyCraft">
     <div id="memoryDisplay" class="memory-banner">No name saved in memory yet.</div>
 
-    <!-- Main typing place for Description -->
-    <label for="textInput">Describe something (colors, shapes, styles):</label>
-    <textarea id="textInput" placeholder="Example: A bright red circular logo with a modern minimalist style..."></textarea>
+    <!-- Description Input -->
+    <label for="textInput">Describe your website (style, mood, what it sells):</label>
+    <textarea id="textInput" placeholder="Try: modern and busy website selling keyboards"></textarea>
 
-    <!-- Token Output Display -->
-    <label>Extracted Descriptive Tokens:</label>
-    <div id="tokenOutput" class="token-container">Tokens will appear here...</div>
+    <!-- AI Brain: Tokens & Concept Connections -->
+    <div class="brain-box">
+      <strong>1. Extracted Tokens:</strong>
+      <div id="tokenOutput">Waiting for description...</div>
+      
+      <div class="thought-log" id="thoughtOutput">
+        <strong>2. AI Concept Connections:</strong><br>
+        Type a description to see how words connect...
+      </div>
+    </div>
+
+    <!-- Live Website Output -->
+    <label>3. Live Coded Website Preview:</label>
+    <iframe id="sitePreview"></iframe>
 
   </div>
 
   <script>
     const toggleBtn = document.getElementById('toggleBtn');
-    const typingBox = document.getElementById('typingBox');
+    const builderBox = document.getElementById('builderBox');
     const nameInput = document.getElementById('nameInput');
     const memoryDisplay = document.getElementById('memoryDisplay');
     const textInput = document.getElementById('textInput');
     const tokenOutput = document.getElementById('tokenOutput');
+    const thoughtOutput = document.getElementById('thoughtOutput');
+    const sitePreview = document.getElementById('sitePreview');
 
-    // Simple words ("stop words") to ignore
+    // Simple words to ignore
     const simpleWords = new Set([
       'the', 'a', 'an', 'and', 'or', 'but', 'is', 'are', 'was', 'were',
       'in', 'on', 'at', 'to', 'for', 'with', 'by', 'about', 'of', 'it',
-      'this', 'that', 'these', 'those', 'i', 'you', 'he', 'she', 'we',
-      'they', 'my', 'your', 'has', 'have', 'had', 'like', 'very', 'just'
+      'this', 'that', 'website', 'site', 'page', 'make', 'create', 'selling', 'sell'
     ]);
 
-    // 1. Load saved name from browser memory when page opens
-    const savedName = localStorage.getItem('userMemoryName');
+    // CONCEPT KNOWLEDGE BASE: Connects words to styles, layouts, and topics
+    const knowledgeBase = {
+      // Style connections
+      modern: {
+        type: 'style',
+        connections: ['simple', 'grey', 'clean sans-serif font', 'rounded cards'],
+        bg: '#f0f2f5',
+        cardBg: '#ffffff',
+        text: '#1f2937',
+        accent: '#4b5563',
+        font: 'system-ui, -apple-system, sans-serif'
+      },
+      dark: {
+        type: 'style',
+        connections: ['night mode', 'black background', 'neon glow'],
+        bg: '#111827',
+        cardBg: '#1f2937',
+        text: '#f9fafb',
+        accent: '#38bdf8',
+        font: 'system-ui, sans-serif'
+      },
+      retro: {
+        type: 'style',
+        connections: ['vintage', 'warm cream', 'monospace font'],
+        bg: '#fdf6e3',
+        cardBg: '#eee8d5',
+        text: '#586e75',
+        accent: '#cb4b16',
+        font: 'monospace'
+      },
+      // Layout / Density connections
+      busy: {
+        type: 'layout',
+        connections: ['dense 3-column grid', 'promo banner', 'lots of examples', 'quick-buy tags'],
+        columns: 'repeat(3, 1fr)',
+        showBanner: true
+      },
+      simple: {
+        type: 'layout',
+        connections: ['spacious 2-column layout', 'minimalist whitespace'],
+        columns: 'repeat(2, 1fr)',
+        showBanner: false
+      },
+      // Color overrides
+      red: { type: 'color', accent: '#dc2626', connections: ['bold red highlights'] },
+      blue: { type: 'color', accent: '#2563eb', connections: ['trustworthy blue accents'] },
+      green: { type: 'color', accent: '#16a34a', connections: ['fresh green accents'] },
+      // Topic / Product knowledge
+      keyboard: {
+        type: 'topic',
+        connections: ['mechanical switches', 'keycaps', 'typing gear', 'desk setup'],
+        tagline: 'Precision mechanical keyboards built for speed and comfort.',
+        items: [
+          { title: '60% Compact Pro', desc: 'Tactile switches, aluminum frame', price: '$110' },
+          { title: 'Silent Office TKL', desc: 'Whisper-quiet linear keys', price: '$95' },
+          { title: 'RGB Custom Mech', desc: 'Hot-swappable switches & PBT caps', price: '$140' }
+        ]
+      },
+      keyboards: { alias: 'keyboard' },
+      coffee: {
+        type: 'topic',
+        connections: ['roasted beans', 'espresso', 'morning brew'],
+        tagline: 'Small-batch artisan coffee roasted fresh daily.',
+        items: [
+          { title: 'Dark Roast Espresso', desc: 'Rich chocolate & caramel notes', price: '$18' },
+          { title: 'Ethiopian Pour-Over', desc: 'Bright floral & citrus aroma', price: '$21' },
+          { title: 'Cold Brew Pack', desc: 'Smooth 16-hour steeped concentrate', price: '$16' }
+        ]
+      },
+      shoes: {
+        type: 'topic',
+        connections: ['sneakers', 'footwear', 'running gear'],
+        tagline: 'Everyday comfort meets street-ready performance.',
+        items: [
+          { title: 'CloudRunner V2', desc: 'Lightweight breathable mesh', price: '$120' },
+          { title: 'Urban Classic Low', desc: 'Minimalist everyday leather', price: '$95' },
+          { title: 'TrailGrip Pro', desc: 'All-weather rugged sole', price: '$135' }
+        ]
+      }
+    };
+
+    // Load saved name from memory
+    const savedName = localStorage.getItem('userMemoryName') || '';
     if (savedName) {
       nameInput.value = savedName;
-      memoryDisplay.textContent = `Memory active: Using name "${savedName}"`;
+      memoryDisplay.textContent = `Memory active: Brand name is "${savedName}"`;
     }
 
-    // 2. Show the typing area when button is clicked
-    toggleBtn.addEventListener('click', function() {
-      typingBox.style.display = 'block';
+    // Show UI on button click
+    toggleBtn.addEventListener('click', () => {
+      builderBox.style.display = 'block';
       nameInput.focus();
+      runCoder();
     });
 
-    // 3. Save name to memory automatically as you type
-    nameInput.addEventListener('input', function() {
-      const currentName = nameInput.value.trim();
-      localStorage.setItem('userMemoryName', currentName);
-      
-      if (currentName) {
-        memoryDisplay.textContent = `Memory active: Using name "${currentName}"`;
-      } else {
-        memoryDisplay.textContent = 'No name saved in memory yet.';
-      }
-      updateTokens(); // Refresh token view to include the name
+    // Save name to memory as you type
+    nameInput.addEventListener('input', () => {
+      const val = nameInput.value.trim();
+      localStorage.setItem('userMemoryName', val);
+      memoryDisplay.textContent = val
+        ? `Memory active: Brand name is "${val}"`
+        : 'No name saved in memory yet.';
+      runCoder();
     });
 
-    // 4. Read description and generate descriptive tokens
-    textInput.addEventListener('input', updateTokens);
+    textInput.addEventListener('input', runCoder);
 
-    function updateTokens() {
+    function runCoder() {
+      const siteName = localStorage.getItem('userMemoryName') || 'MyBrand';
       const rawText = textInput.value.toLowerCase();
-      const storedName = localStorage.getItem('userMemoryName') || '';
 
-      // Remove punctuation and split text into individual words
-      const words = rawText
+      // 1. Tokenize important words
+      const tokens = rawText
         .replace(/[^\w\s-]/g, '')
         .split(/\s+/)
-        .filter(word => word.length > 2 && !simpleWords.has(word));
+        .filter(w => w.length > 2 && !simpleWords.has(w));
 
-      // Clear previous tokens
       tokenOutput.innerHTML = '';
-
-      if (words.length === 0 && !storedName) {
-        tokenOutput.textContent = 'Tokens will appear here...';
-        return;
+      if (tokens.length === 0) {
+        tokenOutput.textContent = 'Waiting for descriptive keywords...';
+      } else {
+        tokens.forEach(t => {
+          const span = document.createElement('span');
+          span.className = 'token';
+          span.textContent = t;
+          tokenOutput.appendChild(span);
+        });
       }
 
-      // If a name is in memory, show it as the primary Subject token
-      if (storedName) {
-        const nameBadge = document.createElement('span');
-        nameBadge.className = 'token';
-        nameBadge.style.backgroundColor = '#007bff'; // Blue badge for memory name
-        nameBadge.textContent = `[NAME: ${storedName}]`;
-        tokenOutput.appendChild(nameBadge);
-      }
+      // 2. Default website blueprint
+      let config = {
+        bg: '#ffffff',
+        cardBg: '#f9f9f9',
+        text: '#222222',
+        accent: '#007bff',
+        font: 'sans-serif',
+        columns: 'repeat(2, 1fr)',
+        showBanner: false,
+        tagline: 'Welcome to our official online store.',
+        items: [
+          { title: 'Featured Item 1', desc: 'High quality example product', price: '$49' },
+          { title: 'Featured Item 2', desc: 'Popular customer favorite', price: '$79' },
+          { title: 'Featured Item 3', desc: 'Limited edition release', price: '$99' }
+        ]
+      };
 
-      // Create a token badge for each descriptive word
-      words.forEach((word, index) => {
-        const badge = document.createElement('span');
-        badge.className = 'token';
-        // Assign a simulated token ID like AI models do
-        const tokenId = word.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-        badge.textContent = `${word} (#${tokenId})`;
-        tokenOutput.appendChild(badge);
+      // 3. Build AI Thought Log & Apply Concept Connections
+      let thoughts = [];
+      thoughts.push(`> Memory check: Print site title as <b>"${siteName}"</b>.`);
+
+      tokens.forEach(token => {
+        let entry = knowledgeBase[token];
+        if (entry && entry.alias) entry = knowledgeBase[entry.alias];
+
+        if (entry) {
+          thoughts.push(`> Found <b>"${token}"</b> → connected to: <i>${entry.connections.join(', ')}</i>.`);
+          Object.assign(config, entry);
+        } else {
+          thoughts.push(`> Found <b>"${token}"</b> → treating as custom keyword.`);
+        }
       });
-    }
-  </script>
 
-</body>
-</html>
+      thoughtOutput.innerHTML = `<strong>2. AI Concept Connections:</strong><br>${thoughts.join('<br>')}`;
+
+      // 4. Generate the actual HTML/CSS code for the website
+const bannerHTML = config.showBanner
+? <div style="background:${config.accent}; color:#fff; text-align:center; padding:6px; font-size:12px; font-weight:bold;">🔥 FLASH SALE: FREE SHIPPING ON ALL ORDERS TODAY! 🔥</div>
+: '';
+const cardsHTML = config.items.map(item => `
+
+
+[Example Image]
+
+${item.title}
+${item.desc}
+${item.price}
+Buy
+
+
+`).join('');
+const generatedHTML = `
+
+
+
+${bannerHTML}
+${siteName}
+Home  |  Shop  |  About
+
+${config.tagline}
+${cardsHTML}
+
+
+
+
+`;
+// Render inside the iframe
+sitePreview.srcdoc = generatedHTML;
+}
