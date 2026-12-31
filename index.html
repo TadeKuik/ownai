@@ -78,16 +78,13 @@
 </head>
 <body>
 
-  <!-- Memory Name Input -->
   <label for="nameInput">Brand / Website Name (Saved in Memory):</label>
   <input type="text" id="nameInput" placeholder="e.g., KeyCraft">
   <div id="memoryDisplay" class="memory-banner">No name saved in memory yet.</div>
 
-  <!-- Description Input -->
   <label for="textInput">Describe your website (style, mood, what it sells):</label>
   <textarea id="textInput" placeholder="Try: modern and busy website selling keyboards"></textarea>
 
-  <!-- AI Brain: Tokens & Concept Connections -->
   <div class="brain-box">
     <strong>1. Extracted Tokens:</strong>
     <div id="tokenOutput">Waiting for description...</div>
@@ -98,7 +95,6 @@
     </div>
   </div>
 
-  <!-- Live Website Output -->
   <label>3. Live Coded Website Preview:</label>
   <iframe id="sitePreview"></iframe>
 
@@ -110,14 +106,12 @@
     const thoughtOutput = document.getElementById('thoughtOutput');
     const sitePreview = document.getElementById('sitePreview');
 
-    // Simple words to ignore
     const simpleWords = new Set([
       'the', 'a', 'an', 'and', 'or', 'but', 'is', 'are', 'was', 'were',
       'in', 'on', 'at', 'to', 'for', 'with', 'by', 'about', 'of', 'it',
       'this', 'that', 'website', 'site', 'page', 'make', 'create', 'selling', 'sell'
     ]);
 
-    // Concept Dictionary
     const knowledgeBase = {
       modern: {
         connections: ['simple', 'grey', 'clean sans-serif font', 'rounded cards'],
@@ -162,7 +156,7 @@
         items: [
           { title: '60% Compact Pro', desc: 'Tactile switches, aluminum frame', price: '$110' },
           { title: 'Silent Office TKL', desc: 'Whisper-quiet linear keys', price: '$95' },
-          { title: 'RGB Custom Mech', desc: 'Hot-swappable switches & PBT caps', price: '$140' }
+          { title: 'RGB Custom Mech', desc: 'Hot-swappable switches and PBT caps', price: '$140' }
         ]
       },
       keyboards: { alias: 'keyboard' },
@@ -170,8 +164,8 @@
         connections: ['roasted beans', 'espresso', 'morning brew'],
         tagline: 'Small-batch artisan coffee roasted fresh daily.',
         items: [
-          { title: 'Dark Roast Espresso', desc: 'Rich chocolate & caramel notes', price: '$18' },
-          { title: 'Ethiopian Pour-Over', desc: 'Bright floral & citrus aroma', price: '$21' },
+          { title: 'Dark Roast Espresso', desc: 'Rich chocolate and caramel notes', price: '$18' },
+          { title: 'Ethiopian Pour-Over', desc: 'Bright floral and citrus aroma', price: '$21' },
           { title: 'Cold Brew Pack', desc: 'Smooth 16-hour steeped concentrate', price: '$16' }
         ]
       },
@@ -186,14 +180,12 @@
       }
     };
 
-    // Load saved name from memory on page load
     const savedName = localStorage.getItem('userMemoryName') || '';
     if (savedName) {
       nameInput.value = savedName;
       memoryDisplay.textContent = 'Memory active: Brand name is "' + savedName + '"';
     }
 
-    // Save name to memory as you type
     nameInput.addEventListener('input', function() {
       const val = nameInput.value.trim();
       localStorage.setItem('userMemoryName', val);
@@ -203,14 +195,12 @@
       runCoder();
     });
 
-    // Update tokens & website as you type description
     textInput.addEventListener('input', runCoder);
 
     function runCoder() {
       const siteName = localStorage.getItem('userMemoryName') || 'MyBrand';
       const rawText = textInput.value.toLowerCase();
 
-      // 1. Tokenize important words
       const tokens = rawText
         .replace(/[^\w\s-]/g, '')
         .split(/\s+/)
@@ -228,8 +218,7 @@
         });
       }
 
-      // 2. Default website blueprint
-      let config = {
+      const config = {
         bg: '#ffffff',
         cardBg: '#f9f9f9',
         text: '#222222',
@@ -245,9 +234,18 @@
         ]
       };
 
-      // 3. Apply Concept Connections
-      let thoughts = [];
-      thoughts.push('&gt; Memory check: Print site title as <b>"' + siteName + '"</b>.');
+      thoughtOutput.innerHTML = '';
+      const headerLabel = document.createElement('strong');
+      headerLabel.textContent = '2. AI Concept Connections:';
+      thoughtOutput.appendChild(headerLabel);
+
+      function addThought(msg) {
+        const line = document.createElement('div');
+        line.textContent = '> ' + msg;
+        thoughtOutput.appendChild(line);
+      }
+
+      addThought('Memory check: Print site title as "' + siteName + '".');
 
       tokens.forEach(function(token) {
         let entry = knowledgeBase[token];
@@ -256,28 +254,122 @@
         }
 
         if (entry) {
-          thoughts.push('&gt; Found <b>"' + token + '"</b> &rarr; connected to: <i>' + entry.connections.join(', ') + '</i>.');
+          addThought('Found "' + token + '" -> connected to: ' + entry.connections.join(', ') + '.');
           Object.assign(config, entry);
         } else {
-          thoughts.push('&gt; Found <b>"' + token + '"</b> &rarr; custom keyword.');
+          addThought('Found "' + token + '" -> custom keyword.');
         }
       });
 
-      thoughtOutput.innerHTML = '<strong>2. AI Concept Connections:</strong><br>' + thoughts.join('<br>');
+      const doc = sitePreview.contentDocument || sitePreview.contentWindow.document;
+      doc.open();
+      doc.close();
 
-      // 4. Build HTML string safely using string concatenation
-      let bannerHTML = '';
+      doc.body.style.margin = '0';
+      doc.body.style.fontFamily = config.font;
+      doc.body.style.backgroundColor = config.bg;
+      doc.body.style.color = config.text;
+
       if (config.showBanner) {
-        bannerHTML = '<div style="background:' + config.accent + '; color:#fff; text-align:center; padding:8px; font-size:12px; font-weight:bold;">FLASH SALE: FREE SHIPPING ON ALL ORDERS TODAY!</div>';
+        const banner = doc.createElement('div');
+        banner.style.backgroundColor = config.accent;
+        banner.style.color = '#ffffff';
+        banner.style.textAlign = 'center';
+        banner.style.padding = '8px';
+        banner.style.fontSize = '12px';
+        banner.style.fontWeight = 'bold';
+        banner.textContent = 'FLASH SALE: FREE SHIPPING ON ALL ORDERS TODAY!';
+        doc.body.appendChild(banner);
       }
 
-      let cardsHTML = '';
-      config.items.forEach(function(item) {
-        cardsHTML +=
-          '<div style="background:' + config.cardBg + '; border:1px solid #ddd; border-radius:8px; padding:15px;">' +
-            '<div style="height:60px; background:' + config.accent + '22; border-radius:4px; display:flex; align-items:center; justify-content:center; color:' + config.accent + '; font-weight:bold; margin-bottom:10px;">[Product Image]</div>' +
-            '<h3 style="margin:0 0 5px 0; font-size:16px;">' + item.title + '</h3>' +
-            '<p style="margin:0 0 10px 0; font-size:13px; opacity:0.8;">' + item.desc + '</p>' +
-            '<div style="display:flex; justify-content:space-between; align-items:center;">' +
-              '<strong>' + item.price + '</strong>' +
-              '<button style="background:' + config.accent + '; color:#fff; border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">Buy</button>' +
+      const nav = doc.createElement('div');
+      nav.style.display = 'flex';
+      nav.style.justifyContent = 'space-between';
+      nav.style.alignItems = 'center';
+      nav.style.padding = '15px 25px';
+      nav.style.borderBottom = '1px solid #cccccc55';
+
+      const brand = doc.createElement('strong');
+      brand.style.fontSize = '20px';
+      brand.style.color = config.accent;
+      brand.textContent = siteName;
+
+      const links = doc.createElement('span');
+      links.style.fontSize = '14px';
+      links.textContent = 'Home  |  Shop  |  About';
+
+      nav.appendChild(brand);
+      nav.appendChild(links);
+      doc.body.appendChild(nav);
+
+      const hero = doc.createElement('div');
+      hero.style.textAlign = 'center';
+
+      hero.style.padding = '25px 20px';
+const h1 = doc.createElement('h1');
+h1.style.margin = '0 0 8px 0';
+h1.style.fontSize = '26px';
+h1.textContent = 'Welcome to ' + siteName;
+const sub = doc.createElement('p');
+sub.style.margin = '0';
+sub.style.opacity = '0.85';
+sub.textContent = config.tagline;
+hero.appendChild(h1);
+hero.appendChild(sub);
+doc.body.appendChild(hero);
+const grid = doc.createElement('div');
+grid.style.display = 'grid';
+grid.style.gridTemplateColumns = config.columns;
+grid.style.gap = '15px';
+grid.style.padding = '0 25px 25px 25px';
+config.items.forEach(function(item) {
+const card = doc.createElement('div');
+card.style.backgroundColor = config.cardBg;
+card.style.border = '1px solid #cccccc66';
+card.style.borderRadius = '8px';
+card.style.padding = '15px';
+const imgBox = doc.createElement('div');
+imgBox.style.height = '55px';
+imgBox.style.backgroundColor = config.accent + '22';
+imgBox.style.borderRadius = '4px';
+imgBox.style.display = 'flex';
+imgBox.style.alignItems = 'center';
+imgBox.style.justifyContent = 'center';
+imgBox.style.color = config.accent;
+imgBox.style.fontWeight = 'bold';
+imgBox.style.marginBottom = '10px';
+imgBox.textContent = '[Product Example]';
+const title = doc.createElement('h3');
+title.style.margin = '0 0 5px 0';
+title.style.fontSize = '16px';
+title.textContent = item.title;
+const desc = doc.createElement('p');
+desc.style.margin = '0 0 10px 0';
+desc.style.fontSize = '13px';
+desc.style.opacity = '0.8';
+desc.textContent = item.desc;
+const footer = doc.createElement('div');
+footer.style.display = 'flex';
+footer.style.justifyContent = 'space-between';
+footer.style.alignItems = 'center';
+const price = doc.createElement('strong');
+price.textContent = item.price;
+const buyBtn = doc.createElement('button');
+buyBtn.style.backgroundColor = config.accent;
+buyBtn.style.color = '#ffffff';
+buyBtn.style.border = 'none';
+buyBtn.style.padding = '5px 10px';
+buyBtn.style.borderRadius = '4px';
+buyBtn.style.cursor = 'pointer';
+buyBtn.textContent = 'Buy';
+footer.appendChild(price);
+footer.appendChild(buyBtn);
+card.appendChild(imgBox);
+card.appendChild(title);
+card.appendChild(desc);
+card.appendChild(footer);
+grid.appendChild(card);
+});
+doc.body.appendChild(grid);
+}
+runCoder();
