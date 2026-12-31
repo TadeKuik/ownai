@@ -11,23 +11,6 @@
       margin: 0 auto;
     }
 
-    .btn {
-      background-color: #007bff;
-      color: white;
-      padding: 12px 24px;
-      font-size: 16px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .btn:hover { background-color: #0056b3; }
-
-    #builderBox {
-      display: none;
-      margin-top: 20px;
-    }
-
     label {
       display: block;
       font-weight: bold;
@@ -44,7 +27,9 @@
       box-sizing: border-box;
     }
 
-    textarea { height: 90px; }
+    textarea {
+      height: 85px;
+    }
 
     .memory-banner {
       margin-top: 8px;
@@ -54,7 +39,6 @@
       font-size: 14px;
     }
 
-    /* AI Thinking / Connections Box */
     .brain-box {
       margin-top: 15px;
       padding: 15px;
@@ -82,7 +66,6 @@
       line-height: 1.5;
     }
 
-    /* Live Generated Website Preview */
     iframe {
       width: 100%;
       height: 420px;
@@ -95,41 +78,31 @@
 </head>
 <body>
 
-  <!-- 1. Initial Button -->
-  <button type="button" id="toggleBtn" class="btn">Open AI Website Coder</button>
+  <!-- Memory Name Input -->
+  <label for="nameInput">Brand / Website Name (Saved in Memory):</label>
+  <input type="text" id="nameInput" placeholder="e.g., KeyCraft">
+  <div id="memoryDisplay" class="memory-banner">No name saved in memory yet.</div>
 
-  <!-- 2. Hidden Builder Interface -->
-  <div id="builderBox">
+  <!-- Description Input -->
+  <label for="textInput">Describe your website (style, mood, what it sells):</label>
+  <textarea id="textInput" placeholder="Try: modern and busy website selling keyboards"></textarea>
+
+  <!-- AI Brain: Tokens & Concept Connections -->
+  <div class="brain-box">
+    <strong>1. Extracted Tokens:</strong>
+    <div id="tokenOutput">Waiting for description...</div>
     
-    <!-- Memory Name Input -->
-    <label for="nameInput">Brand / Website Name (Saved in Memory):</label>
-    <input type="text" id="nameInput" placeholder="e.g., KeyCraft">
-    <div id="memoryDisplay" class="memory-banner">No name saved in memory yet.</div>
-
-    <!-- Description Input -->
-    <label for="textInput">Describe your website (style, mood, what it sells):</label>
-    <textarea id="textInput" placeholder="Try: modern and busy website selling keyboards"></textarea>
-
-    <!-- AI Brain: Tokens & Concept Connections -->
-    <div class="brain-box">
-      <strong>1. Extracted Tokens:</strong>
-      <div id="tokenOutput">Waiting for description...</div>
-      
-      <div class="thought-log" id="thoughtOutput">
-        <strong>2. AI Concept Connections:</strong><br>
-        Type a description to see how words connect...
-      </div>
+    <div class="thought-log" id="thoughtOutput">
+      <strong>2. AI Concept Connections:</strong><br>
+      Type a description to see how words connect...
     </div>
-
-    <!-- Live Website Output -->
-    <label>3. Live Coded Website Preview:</label>
-    <iframe id="sitePreview"></iframe>
-
   </div>
 
+  <!-- Live Website Output -->
+  <label>3. Live Coded Website Preview:</label>
+  <iframe id="sitePreview"></iframe>
+
   <script>
-    const toggleBtn = document.getElementById('toggleBtn');
-    const builderBox = document.getElementById('builderBox');
     const nameInput = document.getElementById('nameInput');
     const memoryDisplay = document.getElementById('memoryDisplay');
     const textInput = document.getElementById('textInput');
@@ -144,11 +117,9 @@
       'this', 'that', 'website', 'site', 'page', 'make', 'create', 'selling', 'sell'
     ]);
 
-    // CONCEPT KNOWLEDGE BASE: Connects words to styles, layouts, and topics
+    // Concept Dictionary
     const knowledgeBase = {
-      // Style connections
       modern: {
-        type: 'style',
         connections: ['simple', 'grey', 'clean sans-serif font', 'rounded cards'],
         bg: '#f0f2f5',
         cardBg: '#ffffff',
@@ -157,7 +128,6 @@
         font: 'system-ui, -apple-system, sans-serif'
       },
       dark: {
-        type: 'style',
         connections: ['night mode', 'black background', 'neon glow'],
         bg: '#111827',
         cardBg: '#1f2937',
@@ -166,7 +136,6 @@
         font: 'system-ui, sans-serif'
       },
       retro: {
-        type: 'style',
         connections: ['vintage', 'warm cream', 'monospace font'],
         bg: '#fdf6e3',
         cardBg: '#eee8d5',
@@ -174,27 +143,21 @@
         accent: '#cb4b16',
         font: 'monospace'
       },
-      // Layout / Density connections
       busy: {
-        type: 'layout',
-        connections: ['dense 3-column grid', 'promo banner', 'lots of examples', 'quick-buy tags'],
+        connections: ['dense 3-column grid', 'promo banner', 'lots of examples'],
         columns: 'repeat(3, 1fr)',
         showBanner: true
       },
       simple: {
-        type: 'layout',
         connections: ['spacious 2-column layout', 'minimalist whitespace'],
         columns: 'repeat(2, 1fr)',
         showBanner: false
       },
-      // Color overrides
-      red: { type: 'color', accent: '#dc2626', connections: ['bold red highlights'] },
-      blue: { type: 'color', accent: '#2563eb', connections: ['trustworthy blue accents'] },
-      green: { type: 'color', accent: '#16a34a', connections: ['fresh green accents'] },
-      // Topic / Product knowledge
+      red: { accent: '#dc2626', connections: ['bold red highlights'] },
+      blue: { accent: '#2563eb', connections: ['trustworthy blue accents'] },
+      green: { accent: '#16a34a', connections: ['fresh green accents'] },
       keyboard: {
-        type: 'topic',
-        connections: ['mechanical switches', 'keycaps', 'typing gear', 'desk setup'],
+        connections: ['mechanical switches', 'keycaps', 'typing gear'],
         tagline: 'Precision mechanical keyboards built for speed and comfort.',
         items: [
           { title: '60% Compact Pro', desc: 'Tactile switches, aluminum frame', price: '$110' },
@@ -204,7 +167,6 @@
       },
       keyboards: { alias: 'keyboard' },
       coffee: {
-        type: 'topic',
         connections: ['roasted beans', 'espresso', 'morning brew'],
         tagline: 'Small-batch artisan coffee roasted fresh daily.',
         items: [
@@ -214,7 +176,6 @@
         ]
       },
       shoes: {
-        type: 'topic',
         connections: ['sneakers', 'footwear', 'running gear'],
         tagline: 'Everyday comfort meets street-ready performance.',
         items: [
@@ -225,19 +186,12 @@
       }
     };
 
-    // Load saved name from memory
+    // Load saved name from memory immediately on page load
     const savedName = localStorage.getItem('userMemoryName') || '';
     if (savedName) {
       nameInput.value = savedName;
       memoryDisplay.textContent = `Memory active: Brand name is "${savedName}"`;
     }
-
-    // Show UI on button click
-    toggleBtn.addEventListener('click', () => {
-      builderBox.style.display = 'block';
-      nameInput.focus();
-      runCoder();
-    });
 
     // Save name to memory as you type
     nameInput.addEventListener('input', () => {
@@ -290,7 +244,7 @@
         ]
       };
 
-      // 3. Build AI Thought Log & Apply Concept Connections
+      // 3. Apply Concept Connections
       let thoughts = [];
       thoughts.push(`> Memory check: Print site title as <b>"${siteName}"</b>.`);
 
@@ -299,46 +253,36 @@
         if (entry && entry.alias) entry = knowledgeBase[entry.alias];
 
         if (entry) {
-          thoughts.push(`> Found <b>"${token}"</b> → connected to: <i>${entry.connections.join(', ')}</i>.`);
+          thoughts.push(`> Found <b>"${token}"</b> &rarr; connected to: <i>${entry.connections.join(', ')}</i>.`);
           Object.assign(config, entry);
         } else {
-          thoughts.push(`> Found <b>"${token}"</b> → treating as custom keyword.`);
+          thoughts.push(`> Found <b>"${token}"</b> &rarr; custom keyword.`);
         }
       });
 
       thoughtOutput.innerHTML = `<strong>2. AI Concept Connections:</strong><br>${thoughts.join('<br>')}`;
 
-      // 4. Generate the actual HTML/CSS code for the website
-const bannerHTML = config.showBanner
-? <div style="background:${config.accent}; color:#fff; text-align:center; padding:6px; font-size:12px; font-weight:bold;">🔥 FLASH SALE: FREE SHIPPING ON ALL ORDERS TODAY! 🔥</div>
-: '';
-const cardsHTML = config.items.map(item => `
+      // 4. Build valid HTML string for the live preview
+      const bannerHTML = config.showBanner
+        ? `<div style="background:${config.accent}; color:#fff; text-align:center; padding:8px; font-size:12px; font-weight:bold;">FLASH SALE: FREE SHIPPING ON ALL ORDERS TODAY!</div>`
+        : '';
 
+      const cardsHTML = config.items.map(item => `
+        <div style="background:${config.cardBg}; border:1px solid #ddd; border-radius:8px; padding:15px;">
+          <div style="height:60px; background:${config.accent}22; border-radius:4px; display:flex; align-items:center; justify-content:center; color:${config.accent}; font-weight:bold; margin-bottom:10px;">
+            [Product Image]
+          </div>
+          <h3 style="margin:0 0 5px 0; font-size:16px;">${item.title}</h3>
+          <p style="margin:0 0 10px 0; font-size:13px; opacity:0.8;">${item.desc}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${item.price}</strong>
+            <button style="background:${config.accent}; color:#fff; border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">Buy</button>
+          </div>
+        </div>
+      `).join('');
 
-[Example Image]
-
-${item.title}
-${item.desc}
-${item.price}
-Buy
-
-
-`).join('');
-const generatedHTML = `
-
-
-
-${bannerHTML}
-${siteName}
-Home  |  Shop  |  About
-
-${config.tagline}
-${cardsHTML}
-
-
-
-
-`;
-// Render inside the iframe
-sitePreview.srcdoc = generatedHTML;
-}
+      const generatedHTML = `
+        <!DOCTYPE html>
+        <html>
+        <body style="margin:0; font-family:${config.font}; background:${config.bg}; color:${config.text};">
+          ${bannerHTML}
