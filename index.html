@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Button and Text Box</title>
+  <title>Descriptive Token & Memory Tool</title>
   <style>
     body {
       font-family: sans-serif;
       padding: 40px;
+      max-width: 600px;
     }
 
     .btn {
@@ -23,44 +24,165 @@
       background-color: #0056b3;
     }
 
-    /* Hides the typing area initially */
     #typingBox {
       display: none;
       margin-top: 20px;
-      max-width: 500px;
     }
 
-    textarea {
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 15px;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"], textarea {
       width: 100%;
-      height: 120px;
       padding: 10px;
       font-size: 16px;
       border: 1px solid #ccc;
       border-radius: 6px;
       box-sizing: border-box;
     }
+
+    textarea {
+      height: 110px;
+    }
+
+    .memory-banner {
+      margin-top: 15px;
+      padding: 10px;
+      background-color: #e9f5ff;
+      border-left: 4px solid #007bff;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .token-container {
+      margin-top: 15px;
+      padding: 15px;
+      background-color: #f4f4f4;
+      border-radius: 6px;
+      min-height: 45px;
+    }
+
+    .token {
+      display: inline-block;
+      background-color: #28a745;
+      color: white;
+      padding: 5px 10px;
+      margin: 4px;
+      border-radius: 15px;
+      font-family: monospace;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
 
-  <!-- 1. Only this button is visible at first -->
+  <!-- 1. Initial Button -->
   <button type="button" id="toggleBtn" class="btn">Click to Type</button>
 
-  <!-- 2. Hidden typing area that appears on click -->
+  <!-- 2. Hidden Input Area -->
   <div id="typingBox">
-    <textarea id="textInput" placeholder="Type here..."></textarea>
+    
+    <!-- Second typing place for Name (Memory) -->
+    <label for="nameInput">Name (Saved in Memory):</label>
+    <input type="text" id="nameInput" placeholder="Enter a name to remember...">
+    <div id="memoryDisplay" class="memory-banner">No name saved in memory yet.</div>
+
+    <!-- Main typing place for Description -->
+    <label for="textInput">Describe something (colors, shapes, styles):</label>
+    <textarea id="textInput" placeholder="Example: A bright red circular logo with a modern minimalist style..."></textarea>
+
+    <!-- Token Output Display -->
+    <label>Extracted Descriptive Tokens:</label>
+    <div id="tokenOutput" class="token-container">Tokens will appear here...</div>
+
   </div>
 
   <script>
     const toggleBtn = document.getElementById('toggleBtn');
     const typingBox = document.getElementById('typingBox');
+    const nameInput = document.getElementById('nameInput');
+    const memoryDisplay = document.getElementById('memoryDisplay');
     const textInput = document.getElementById('textInput');
+    const tokenOutput = document.getElementById('tokenOutput');
 
-    // Show the typing box when the button is clicked
+    // Simple words ("stop words") to ignore
+    const simpleWords = new Set([
+      'the', 'a', 'an', 'and', 'or', 'but', 'is', 'are', 'was', 'were',
+      'in', 'on', 'at', 'to', 'for', 'with', 'by', 'about', 'of', 'it',
+      'this', 'that', 'these', 'those', 'i', 'you', 'he', 'she', 'we',
+      'they', 'my', 'your', 'has', 'have', 'had', 'like', 'very', 'just'
+    ]);
+
+    // 1. Load saved name from browser memory when page opens
+    const savedName = localStorage.getItem('userMemoryName');
+    if (savedName) {
+      nameInput.value = savedName;
+      memoryDisplay.textContent = `Memory active: Using name "${savedName}"`;
+    }
+
+    // 2. Show the typing area when button is clicked
     toggleBtn.addEventListener('click', function() {
       typingBox.style.display = 'block';
-      textInput.focus(); // Automatically puts the cursor inside the box
+      nameInput.focus();
     });
+
+    // 3. Save name to memory automatically as you type
+    nameInput.addEventListener('input', function() {
+      const currentName = nameInput.value.trim();
+      localStorage.setItem('userMemoryName', currentName);
+      
+      if (currentName) {
+        memoryDisplay.textContent = `Memory active: Using name "${currentName}"`;
+      } else {
+        memoryDisplay.textContent = 'No name saved in memory yet.';
+      }
+      updateTokens(); // Refresh token view to include the name
+    });
+
+    // 4. Read description and generate descriptive tokens
+    textInput.addEventListener('input', updateTokens);
+
+    function updateTokens() {
+      const rawText = textInput.value.toLowerCase();
+      const storedName = localStorage.getItem('userMemoryName') || '';
+
+      // Remove punctuation and split text into individual words
+      const words = rawText
+        .replace(/[^\w\s-]/g, '')
+        .split(/\s+/)
+        .filter(word => word.length > 2 && !simpleWords.has(word));
+
+      // Clear previous tokens
+      tokenOutput.innerHTML = '';
+
+      if (words.length === 0 && !storedName) {
+        tokenOutput.textContent = 'Tokens will appear here...';
+        return;
+      }
+
+      // If a name is in memory, show it as the primary Subject token
+      if (storedName) {
+        const nameBadge = document.createElement('span');
+        nameBadge.className = 'token';
+        nameBadge.style.backgroundColor = '#007bff'; // Blue badge for memory name
+        nameBadge.textContent = `[NAME: ${storedName}]`;
+        tokenOutput.appendChild(nameBadge);
+      }
+
+      // Create a token badge for each descriptive word
+      words.forEach((word, index) => {
+        const badge = document.createElement('span');
+        badge.className = 'token';
+        // Assign a simulated token ID like AI models do
+        const tokenId = word.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+        badge.textContent = `${word} (#${tokenId})`;
+        tokenOutput.appendChild(badge);
+      });
+    }
   </script>
 
 </body>
