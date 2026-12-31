@@ -1,47 +1,67 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My own ai</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>Button and Text Box</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 40px;
+    }
+
+    .btn {
+      background-color: #007bff;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
+    /* Hides the typing area initially */
+    #typingBox {
+      display: none;
+      margin-top: 20px;
+      max-width: 500px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+  </style>
 </head>
 <body>
 
-    <h1>Own ai</h1>
-    <label for="text">Text:</label>
+  <!-- 1. Only this button is visible at first -->
+  <button type="button" id="toggleBtn" class="btn">Click to Type</button>
 
-    <input type="text" id="text" name="text" placeholder="Enter your text" oninput="vertaal()">
+  <!-- 2. Hidden typing area that appears on click -->
+  <div id="typingBox">
+    <textarea id="textInput" placeholder="Type here..."></textarea>
+  </div>
 
-    <p>Binaire code: <strong id="antwoord"></strong></p>
+  <script>
+    const toggleBtn = document.getElementById('toggleBtn');
+    const typingBox = document.getElementById('typingBox');
+    const textInput = document.getElementById('textInput');
 
-    <script>
-        const mijnCode = {
-            "A": "00001", "B": "00010", "C": "00011", "D": "00100",
-            "E": "00101", "F": "00110", "G": "00111", "H": "01000",
-            "I": "01001", "J": "01010", "K": "01011", "L": "01100",
-            "M": "01101", "N": "01110", "O": "01111", "P": "10000",
-            "Q": "10001", "R": "10010", "S": "10011", "T": "10100",
-            "U": "10101", "V": "10110", "W": "10111", "X": "11000",
-            "Y": "11001", "Z": "11010", " ": "00000"
-        };
-
-        function vertaal() {
-            let invoer = document.getElementById("text").value.toUpperCase();
-            let uitkomst = "";
-
-            for (let i = 0; i < invoer.length; i++) {
-                let letter = invoer[i];
-                if (mijnCode[letter]) {
-                    uitkomst += mijnCode[letter] + " ";
-                } else {
-                    uitkomst += "? "; // Voor tekens die niet in de lijst staan
-                }
-            }
-
-            document.getElementById("antwoord").innerText = uitkomst;
-        }
-    </script>
+    // Show the typing box when the button is clicked
+    toggleBtn.addEventListener('click', function() {
+      typingBox.style.display = 'block';
+      textInput.focus(); // Automatically puts the cursor inside the box
+    });
+  </script>
 
 </body>
 </html>
